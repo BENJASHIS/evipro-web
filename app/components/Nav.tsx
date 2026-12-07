@@ -10,6 +10,7 @@ import { LanguageSelect, T, useLanguage } from './Language'
 const LINKS = [
   { href: '/consulta-cannabis-medicinal', label: 'Consulta médica' },
   { href: '/medicos', label: 'Equipo médico' },
+  { href: '/guia-consumo-cannabis', label: 'Guía de apoyo' },
   { href: '/aliados', label: 'Colaborar' },
   { href: '/planes', label: 'Membresías' },
   { href: '/planes#turista', label: 'Turistas' },
