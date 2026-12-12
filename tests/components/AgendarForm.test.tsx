@@ -59,6 +59,16 @@ describe('AgendarForm', () => {
     expect(screen.getByText(/Horario/)).toBeInTheDocument()
   })
 
+  it('Dr. Vera presencial: dice que la dirección en Abancay se da al coordinar, sin la de Cusco', () => {
+    const nota = 'Atención presencial en Abancay, solo con cita programada. La dirección se da al coordinar la cita.'
+    render(<AgendarForm doctor={{ ...doctor, slug: 'dr-vera' }} />)
+    fireEvent.click(screen.getByText('Virtual (teleconsulta)'))
+    expect(screen.queryByText(nota)).not.toBeInTheDocument()
+    fireEvent.click(screen.getByText('Presencial'))
+    expect(screen.getByText(nota)).toBeInTheDocument()
+    expect(screen.queryByText(/Micaela Bastidas/)).not.toBeInTheDocument()
+  })
+
   it('A domicilio NO muestra horario y salta a los datos', () => {
     render(<AgendarForm doctor={doctor} />)
     fireEvent.click(screen.getByText('A domicilio'))

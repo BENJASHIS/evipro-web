@@ -291,6 +291,12 @@ export default function AgendarForm({ doctor }: { doctor: Doctor }) {
           </p>
         )}
 
+        {doctor.slug === 'dr-vera' && modality === 'presencial' && (
+          <p className="text-sm text-muted mt-4">
+            <T>{"Atención presencial en Abancay, solo con cita programada. La dirección se da al coordinar la cita."}</T>
+          </p>
+        )}
+
         {/* La escalera completa cabía mal en una línea y en el móvil se cortaba:
             la tarjeta muestra un solo precio y el detalle vive aquí, plegado.
             Con convenio no aplica «la mitad cada vez»: se muestra su escalera. */}
