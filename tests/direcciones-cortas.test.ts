@@ -16,6 +16,11 @@ describe('direcciones cortas de las tarjetas', () => {
   })
 })
 
+it('/navidad abre la guía de altura y su destino se puede cambiar cada diciembre', async () => {
+  const redirects = await nextConfig.redirects!() as { source: string; destination: string; permanent: boolean }[]
+  expect(redirects.find(x => x.source === '/navidad')).toEqual({ source: '/navidad', destination: '/altura', permanent: false })
+})
+
 it('el perfil del Dr. Vera dice que también atiende presencial en Abancay', () => {
   const vera = DOCTORS.find(d => d.slug === 'dr-vera')!
   expect(vera.modality).toMatch(/Teleconsulta/)

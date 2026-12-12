@@ -9,6 +9,8 @@ const nextConfig: NextConfig = {
     return [
       { source: '/jara', destination: '/medicos/dr-jara', permanent: false },
       { source: '/vera', destination: '/medicos/dr-vera', permanent: false },
+      // Tarjetas navideñas: «se renueva cada diciembre» cambiando este destino.
+      { source: '/navidad', destination: '/altura', permanent: false },
     ];
   },
   async headers() {
