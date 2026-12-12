@@ -3,6 +3,14 @@ import { NOINDEX_ROUTES } from './lib/seo';
 import { CSP } from './lib/csp';
 
 const nextConfig: NextConfig = {
+  // Direcciones impresas en las tarjetas (QR y NFC): no quitar. Temporales (307)
+  // para poder cambiar el destino sin reimprimir.
+  async redirects() {
+    return [
+      { source: '/jara', destination: '/medicos/dr-jara', permanent: false },
+      { source: '/vera', destination: '/medicos/dr-vera', permanent: false },
+    ];
+  },
   async headers() {
     return [
       // SAMEORIGIN y no DENY: el visor del frasco se muestra en un iframe del mismo sitio.

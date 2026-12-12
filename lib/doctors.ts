@@ -115,7 +115,7 @@ export const DOCTORS: Doctor[] = [
       { name: 'Inglés', level: 'Básico' },
     ],
     location: 'Abancay, Apurímac',
-    modality: 'Virtual',
+    modality: 'Teleconsulta · Presencial en Abancay con cita programada',
     // Su atención es el módulo de especialista que se suma a EVIPro (migración 025).
     plans: ['Módulo de especialista sobre Membresía EVIPro'],
     availability: 'Lun–Vie · 9am–6pm',
