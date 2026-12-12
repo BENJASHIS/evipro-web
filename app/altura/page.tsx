@@ -21,9 +21,9 @@ export default function AlturaPage() {
       <h1 className="font-serif text-4xl md:text-6xl mb-4"><T>Guía para la altura</T></h1>
       <p className="text-muted text-lg leading-relaxed"><T>Cómo se siente, cómo cuidarte y cuándo pedir ayuda.</T></p>
 
-      <ul className="grid sm:grid-cols-3 gap-3 mt-8 mb-14">
+      <ul className="grid auto-rows-fr sm:grid-cols-3 gap-3 mt-8 mb-14">
         {ALTURA_TEXTO.accesos.map(a => <li key={a.ancla}>
-          <a href={`#${a.ancla}`} className={`flex items-center min-h-16 rounded-lg px-5 py-4 font-serif text-lg ${FONDO[a.ancla]}`}><T>{a.nombre}</T></a>
+          <a href={`#${a.ancla}`} className={`flex items-center h-full min-h-16 rounded-lg px-5 py-4 font-serif text-lg ${FONDO[a.ancla]}`}><T>{a.nombre}</T></a>
         </li>)}
       </ul>
 
