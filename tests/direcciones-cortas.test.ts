@@ -16,9 +16,12 @@ describe('direcciones cortas de las tarjetas', () => {
   })
 })
 
-it('/navidad abre la guía de altura y su destino se puede cambiar cada diciembre', async () => {
+it('/guia abre la guía de la temporada y su destino se puede cambiar; /navidad tiene página propia', async () => {
   const redirects = await nextConfig.redirects!() as { source: string; destination: string; permanent: boolean }[]
-  expect(redirects.find(x => x.source === '/navidad')).toEqual({ source: '/navidad', destination: '/altura', permanent: false })
+  const guia = redirects.find(x => x.source === '/guia')
+  expect(['/navidad', '/altura']).toContain(guia?.destination)
+  expect(guia?.permanent).toBe(false)
+  expect(redirects.some(x => x.source === '/navidad')).toBe(false)
 })
 
 it('el perfil del Dr. Vera dice que también atiende presencial en Abancay', () => {
