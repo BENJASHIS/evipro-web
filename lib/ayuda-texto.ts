@@ -88,6 +88,8 @@ export const AYUDA_TEXTO: { version: string; accesos: { id: string; nombre: stri
         'Si piensa en hacerse daño, no la dejes sola y llamen al 113. Si podría hacerlo ahora, ve con ella a emergencia.',
       ],
     },
+    // Al final y sin precio: quien ayuda no debe toparse con una reserva antes que con la ayuda.
+    { id: 'despues', titulo: 'Cuando ya pasó', antes: ['Si quieres saber por qué ocurrió o cómo evitar que se repita, consulta con tu médico. También puedes hacerlo con nosotros.'], enlace: { href: '/medicos/dr-jara', texto: 'Conocer al Dr. Jara y reservar' } },
   ],
   certeza: [
     'Estas indicaciones vienen de organismos de salud que no declaran un grado de evidencia. Bajar cuando el mal de altura es grave: evidencia alta.',

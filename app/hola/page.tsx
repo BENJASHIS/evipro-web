@@ -25,6 +25,7 @@ export default function HolaPage() {
         <Link href="/planes" className={SUAVE}><T>Ver planes</T><span aria-hidden="true">→</span></Link>
       </div>
       <p className="text-muted text-sm leading-relaxed mt-8"><T>¿Es una emergencia? Llama al</T> <a href="tel:106" className="text-white underline">106 (SAMU)</a>.</p>
+      <p className="text-muted text-sm leading-relaxed mt-3"><Link href="/aliados#propuesta" className="underline"><T>¿Representas a una institución? Propón una charla o un material educativo</T></Link></p>
     </div>
   </main>
 }

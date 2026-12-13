@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
       { source: '/vera', destination: '/medicos/dr-vera', permanent: false },
       // Llamas y piezas que duran todo el año: en diciembre abre /navidad; después de fiestas, cambiar a '/altura'.
       { source: '/guia', destination: '/navidad', permanent: false },
+      // Pulsera: el QR y el chip NFC abren lo mismo; el origen solo cuenta visitas, no identifica a nadie.
+      { source: '/pulsera', destination: '/ayuda?utm_source=pulsera&utm_medium=qr', permanent: false },
+      { source: '/pulsera-nfc', destination: '/ayuda?utm_source=pulsera&utm_medium=nfc', permanent: false },
     ];
   },
   async headers() {

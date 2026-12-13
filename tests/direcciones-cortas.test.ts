@@ -24,6 +24,12 @@ it('/guia abre la guía de la temporada y su destino se puede cambiar; /navidad 
   expect(redirects.some(x => x.source === '/navidad')).toBe(false)
 })
 
+it.each(['/pulsera', '/pulsera-nfc'])('%s abre la página de ayuda y su destino se puede cambiar', async corta => {
+  const r = (await nextConfig.redirects!() as { source: string; destination: string; permanent: boolean }[]).find(x => x.source === corta)
+  expect(r?.destination.split('?')[0]).toBe('/ayuda')
+  expect(r?.permanent).toBe(false)
+})
+
 it('el perfil del Dr. Vera dice que también atiende presencial en Abancay', () => {
   const vera = DOCTORS.find(d => d.slug === 'dr-vera')!
   expect(vera.modality).toMatch(/Teleconsulta/)
