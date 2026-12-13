@@ -1,5 +1,5 @@
-// Texto de evipro.pe/ayuda, la página que abre la pulsera. Versión v01 (output/evipro-ayuda-v01-2026-12-13/), SIN aprobar:
-// no publicar hasta el visto bueno de Carlos. Sirve igual en la altura y en la costa.
+// Texto de evipro.pe/ayuda, la página que abre la pulsera. Versión v01 (output/evipro-ayuda-v01-2026-12-13/), aprobada por
+// Carlos el 2026-12-13. Sirve igual en la altura y en la costa. Visible en buscadores (Carlos, mismo día).
 // «#palida» puede ir impresa en un QR: no renombrarla.
 import type { SeccionGuia } from '@/app/components/GuiaSecciones'
 
