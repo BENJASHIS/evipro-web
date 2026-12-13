@@ -53,12 +53,12 @@ export const ALTURA_TEXTO: { version: string; accesos: { ancla: Ancla; nombre: s
       ],
     },
     {
-      id: 'verde', color: 'verde', titulo: 'Antes de viajar a Cusco (3\u00a0399 m)',
+      id: 'verde', color: 'verde', titulo: 'Antes de viajar a la altura (por ejemplo, Cusco, 3\u00a0399 m)',
       antes: [
-        'Subir de a pocos probablemente baja el riesgo: si puedes, duerme una o dos noches en un lugar más bajo antes de quedarte en Cusco.',
+        'Subir de a pocos probablemente baja el riesgo: si puedes, duerme una o dos noches a una altura intermedia antes de quedarte en un lugar más alto, como Cusco.',
         'Si eres adulto mayor y tienes la salud delicada, consulta antes de viajar.',
         'Consulta antes si tienes una enfermedad del corazón o de los pulmones, apnea del sueño, anemia falciforme o su rasgo, epilepsia o presión alta sin controlar, o si la altura ya te enfermó de gravedad.',
-        'Si estás embarazada, consulta antes: los CDC sugieren, con prudencia, no dormir por encima de 3\u00a0050 metros, y Cusco está más alto.',
+        'Si estás embarazada, consulta antes: los CDC sugieren, con prudencia, no dormir por encima de 3\u00a0050 metros. Cusco, por ejemplo, está más alto.',
       ],
     },
     {

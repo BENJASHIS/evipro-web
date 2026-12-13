@@ -1,9 +1,8 @@
 // Texto de evipro.pe/navidad. Versión v02 (output/evipro-navidad-fiestas-v02-2026-12-13/), aprobada por Carlos el
 // 2026-12-13: mismas frases que la hoja de revisión. Cambiar una frase médica aquí exige una versión nueva y su visto bueno.
-type Color = 'verde' | 'amarillo' | 'rojo'
-type Seccion = { id: string; color?: Color; titulo: string; antes: string[]; senales?: string[]; despues?: string[]; llamar?: '106' | '113'; altura?: boolean }
+import type { SeccionGuia } from '@/app/components/GuiaSecciones'
 
-export const NAVIDAD_TEXTO: { version: string; accesos: { id: string; nombre: string }[]; secciones: Seccion[]; certeza: string[] } = {
+export const NAVIDAD_TEXTO: { version: string; accesos: { id: string; nombre: string }[]; secciones: SeccionGuia[]; certeza: string[] } = {
   version: 'v02-2026-12-13',
   // El primero es el de emergencia: va arriba y en rojo.
   accesos: [
@@ -117,9 +116,9 @@ export const NAVIDAD_TEXTO: { version: string; accesos: { id: string; nombre: st
       ],
     },
     {
-      id: 'altura', titulo: 'Si viajas a la altura', altura: true,
+      id: 'altura', titulo: 'Si viajas a la altura', enlace: { href: '/altura', texto: 'Guía para la altura' },
       antes: [
-        'Subir de a pocos probablemente baja el riesgo: si puedes, duerme una o dos noches en un lugar más bajo antes de quedarte en Cusco.',
+        'Subir de a pocos probablemente baja el riesgo: si puedes, duerme una o dos noches a una altura intermedia antes de quedarte en un lugar más alto, como Cusco.',
         'Descansa, haz solo actividad suave y evita el alcohol las primeras 48 horas.',
         'Si tienes dolor de cabeza con náuseas, mareo o cansancio, puede ser mal de altura (soroche). Mira qué hacer en la guía para la altura.',
       ],
