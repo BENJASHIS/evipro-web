@@ -11,7 +11,7 @@ export default function TerminosPage() {
       <div className="public-panel max-w-3xl mx-auto rounded-lg p-6 sm:p-10">
         <p className="text-xs font-mono uppercase tracking-widest text-brand mb-4">Legal</p>
         <h1 className="text-4xl font-light font-serif italic mb-2"><T>{"Términos y Condiciones"}</T></h1>
-        <p className="text-faint text-xs font-mono mb-12"><T>{"Última actualización: noviembre 2026"}</T></p>
+        <p className="text-faint text-xs font-mono mb-12"><T>{"Última actualización: diciembre 2026"}</T></p>
 
         <div className="space-y-10 text-gray-300 text-sm leading-relaxed">
 
@@ -39,6 +39,7 @@ export default function TerminosPage() {
               <li><strong className="text-white"><T>{"Visita a domicilio:"}</T></strong><T>{" desde S/. "}</T>{PRECIO_DOMICILIO}<T>{", según distancia. No aplica la escala de seguimiento."}</T></li>
             </ul>
             <p className="mb-3"><T>{"El médico puede no prescribir si clínicamente no está indicado; la consulta se cobra igual, porque el servicio prestado es la evaluación médica."}</T></p>
+            <p className="mb-3"><T>{"La inscripción en el RENPUC depende de la plataforma de DIGEMID. EVIPro ayuda con el trámite, pero no garantiza el resultado ni el plazo."}</T></p>
 
             <h3 className="text-white font-light mb-2 mt-6"><T>{"3.2 Membresías"}</T></h3>
             <p className="mb-3"><T>{"La membresía no es la consulta: es acceso a contenido y condiciones preferentes. Los precios vigentes de cada membresía y de sus módulos opcionales son los publicados en "}</T><a href="/planes" className="text-brand hover:underline">evipro.pe/planes</a><T>{" al momento de la compra."}</T></p>

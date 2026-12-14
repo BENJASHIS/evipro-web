@@ -11,6 +11,7 @@ import ConfiguradorEvipro from './ConfiguradorEvipro'
 import ConfiguradorTurista from './ConfiguradorTurista'
 import PlanCTA from './PlanCTA'
 import LineaConsultas from './LineaConsultas'
+import { RENPUC_NOMBRE, WHATSAPP } from '@/lib/home-content'
 
 const HERRAMIENTAS_MIEMBRO = [
   {
@@ -61,6 +62,21 @@ function CheckList({ items, tone = 'brand' }: { items: (string | ReactElement)[]
         </li>
       ))}
     </ul>
+  )
+}
+
+/** Va en cada sección donde se paga un plan con apoyo RENPUC: con #turista o
+ *  #membresias se entra directo a una y no se ve la otra. Quitar cuando DIGEMID
+ *  confirme que la inscripción funciona (docs/ROADMAP.md, «RENPUC con fallas»). */
+function AvisoRenpuc() {
+  return (
+    <aside className="border border-subtle rounded-lg p-4 my-6 text-sm text-muted leading-relaxed">
+      <p>
+        <abbr title={RENPUC_NOMBRE} className="no-underline"><strong className="text-white"><T>{"Sobre el RENPUC."}</T></strong></abbr>{' '}
+        <T>{"Es el registro que la farmacia debe revisar antes de venderte cannabis medicinal. En los últimos meses, pacientes han reportado que la plataforma no les deja completar la inscripción. Te ayudamos con el trámite, pero la plataforma es de DIGEMID y no podemos asegurar cuándo quedará lista. Si quieres un plan por este trámite, escríbenos antes de pagar."}</T>
+      </p>
+      <a href={`https://wa.me/51${WHATSAPP}`} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-brand underline"><T>{"Escribir por WhatsApp"}</T></a>
+    </aside>
   )
 }
 
@@ -140,6 +156,7 @@ export default async function PlanesPage() {
               <h2 className="text-3xl md:text-4xl font-light font-serif italic leading-tight mb-4"><T>{"Plan Turista: prepara el procedimiento antes de viajar."}</T></h2>
               <p className="text-muted text-sm leading-relaxed mb-6"><T>{"Pensado para personas que visitan Perú y necesitan ordenar evaluación médica, documentación y coordinación con farmacia autorizada dentro del territorio peruano."}</T></p>
               <CheckList items={TURISTA_INCLUYE} tone="yellow" />
+              <AvisoRenpuc />
               <div className="border border-yellow-400/20 bg-yellow-400/5 rounded-lg p-4 mt-6">
                 <p className="text-yellow-400 text-xs font-mono leading-relaxed"><T>{"EVIPro no vende, almacena ni dispensa productos de cannabis. La adquisición corresponde a farmacias autorizadas; cualquier traslado fuera del Perú es responsabilidad exclusiva del viajero conforme a las leyes aplicables."}</T></p>
               </div>
@@ -199,6 +216,7 @@ export default async function PlanesPage() {
           </article>
         </div>
 
+        <AvisoRenpuc />
         <ConfiguradorEvipro plans={eviproPlans} addons={(addons ?? []) as PlanAddon[]} />
 
         <p className="text-xs text-faint font-mono mt-16 leading-relaxed max-w-2xl mx-auto text-center"><T>{"Sin membresía: "}</T><LineaConsultas tarifa="regular" /><T>{"; cada membresía la abarata. Cada consulta de seguimiento cuesta menos que la anterior hasta llegar al precio más bajo, que se mantiene; en la consulta virtual, los miembros no pagan desde la 5ª. Si pasan 90 días sin volver, la cuenta empieza de nuevo desde la 1ª. Miembro EVIPro que acaba de pagar o renovar: su próxima consulta arranca directo a mitad de precio. Visita a domicilio desde S/. 150 (según distancia)."}</T></p>
