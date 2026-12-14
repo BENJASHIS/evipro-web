@@ -25,5 +25,6 @@ insert into public.qr_links (slug, name, destination) values
   ('puerta', 'Acrílico del consultorio', '/hola'),
   ('tarjeta', 'Tarjeta personal', '/hola'),
   ('aliado', 'Acrílico de muestra para aliados', '/hola'),
+  ('tarjeta-aliado', 'Tarjeta para locales aliados', '/hola'),
   ('guia', 'Llamas y tarjetas con evipro.pe/guia', '/navidad')
 on conflict (slug) do nothing;

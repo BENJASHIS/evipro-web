@@ -78,7 +78,7 @@ it('cada destino ofrecido tiene su página', () => {
 it('la migración 039 arranca con destinos y direcciones válidos, incluido lo que ya está impreso', () => {
   const sql = readFileSync('supabase/migrations/039_qr_links.sql', 'utf8')
   const filas = [...sql.matchAll(/^ {2}\('([^']+)', '[^']+', '([^']+)'\)/gm)]
-  expect(filas.map(f => f[1])).toEqual(['puerta', 'tarjeta', 'aliado', 'guia'])
+  expect(filas.map(f => f[1])).toEqual(['puerta', 'tarjeta', 'aliado', 'tarjeta-aliado', 'guia'])
   for (const [, slug, ruta] of filas) {
     expect(slug).toMatch(SLUG_QR)
     expect(abreQr(slug, ruta)).toBe(ruta)
