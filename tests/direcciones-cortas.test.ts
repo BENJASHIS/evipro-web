@@ -16,15 +16,15 @@ describe('direcciones cortas de las tarjetas', () => {
   })
 })
 
-it('/guia abre la guía de la temporada y su destino se puede cambiar; /navidad tiene página propia', async () => {
+it('/guia se cambia desde el panel de QR; /navidad tiene página propia', async () => {
   const redirects = await nextConfig.redirects!() as { source: string; destination: string; permanent: boolean }[]
   const guia = redirects.find(x => x.source === '/guia')
-  expect(['/navidad', '/altura']).toContain(guia?.destination)
+  expect(guia?.destination).toBe('/q/guia')
   expect(guia?.permanent).toBe(false)
   expect(redirects.some(x => x.source === '/navidad')).toBe(false)
 })
 
-it.each(['/pulsera', '/pulsera-nfc'])('%s abre la página de ayuda y su destino se puede cambiar', async corta => {
+it.each(['/pulsera', '/pulsera-nfc', '/mochila'])('%s abre siempre la página de ayuda, fuera del panel de QR', async corta => {
   const r = (await nextConfig.redirects!() as { source: string; destination: string; permanent: boolean }[]).find(x => x.source === corta)
   expect(r?.destination.split('?')[0]).toBe('/ayuda')
   expect(r?.permanent).toBe(false)

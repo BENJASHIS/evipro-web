@@ -9,11 +9,12 @@ const nextConfig: NextConfig = {
     return [
       { source: '/jara', destination: '/medicos/dr-jara', permanent: false },
       { source: '/vera', destination: '/medicos/dr-vera', permanent: false },
-      // Llamas y piezas que duran todo el año: en diciembre abre /navidad; después de fiestas, cambiar a '/altura'.
-      { source: '/guia', destination: '/navidad', permanent: false },
+      // Llamas y piezas que duran todo el año: lo que abre se cambia en /admin/qr, sin tocar código.
+      { source: '/guia', destination: '/q/guia', permanent: false },
       // Pulsera: el QR y el chip NFC abren lo mismo; el origen solo cuenta visitas, no identifica a nadie.
       { source: '/pulsera', destination: '/ayuda?utm_source=pulsera&utm_medium=qr', permanent: false },
       { source: '/pulsera-nfc', destination: '/ayuda?utm_source=pulsera&utm_medium=nfc', permanent: false },
+      { source: '/mochila', destination: '/ayuda?utm_source=mochila&utm_medium=qr', permanent: false },
     ];
   },
   async headers() {

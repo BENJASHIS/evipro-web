@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/admin-guard'
 import { computePeriodEnd } from '@/lib/billing'
 import { COUNSELING_BOOKING_CALENDAR_COLUMNS } from '@/lib/db-columns'
 import { confirmarEvento } from '@/lib/google-calendar'
+import { esDestinoQr, slugQr } from '@/lib/qr'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 
@@ -113,4 +114,39 @@ export async function actualizarSolicitudFarmacia(formData: FormData) {
     .eq('id', id)
   if (error) throw new Error(`No se pudo actualizar: ${error.message}`)
   revalidatePath('/admin')
+}
+
+/** Cambia qué página abre un QR ya impreso. Solo páginas de la lista: nunca una dirección externa. */
+export async function cambiarQr(formData: FormData) {
+  await requireAdmin()
+  const slug = formData.get('slug') as string
+  const destination = formData.get('destination')
+  if (!esDestinoQr(destination)) throw new Error('Destino invalido')
+  const { data, error } = await createServiceClient()
+    .from('qr_links')
+    .update({ destination, updated_at: new Date().toISOString() })
+    .eq('slug', slug)
+    .select('name')
+    .maybeSingle()
+  if (error || !data) throw new Error(`No se pudo cambiar el QR: ${error?.message ?? 'no existe'}`)
+  revalidatePath('/admin/qr')
+  redirect(`/admin/qr?ok=${encodeURIComponent(data.name)}`)
+}
+
+export async function crearQr(formData: FormData) {
+  await requireAdmin()
+  const name = ((formData.get('name') as string) || '').trim().slice(0, 60)
+  const slug = slugQr(name)
+  const destination = formData.get('destination')
+  if (!esDestinoQr(destination)) throw new Error('Destino invalido')
+  if (slug.length < 3) redirect(`/admin/qr?error=${encodeURIComponent('Escribe un nombre de al menos 3 letras.')}`)
+  const { error } = await createServiceClient().from('qr_links').insert({ slug, name, destination })
+  if (error) {
+    const aviso = error.code === '23505'
+      ? `Ya existe evipro.pe/q/${slug}. Usa otro nombre.`
+      : 'No se pudo crear el QR. Vuelve a intentarlo.'
+    redirect(`/admin/qr?error=${encodeURIComponent(aviso)}`)
+  }
+  revalidatePath('/admin/qr')
+  redirect(`/admin/qr?ok=${encodeURIComponent(`${name} (evipro.pe/q/${slug})`)}`)
 }
