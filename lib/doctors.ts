@@ -64,7 +64,7 @@ export const DOCTORS: Doctor[] = [
       // progresión sostenida en vez de tres cursos repitiendo el mismo título.
       // Avanzado: examen aprobado y certificado en trámite (Carlos, 2026-12-21).
       { title: 'Inteligencia Artificial en Salud · introductorio, intermedio y avanzado',
-        institution: 'INSN San Borja · 2024-2025' },
+        institution: 'INSN San Borja · 2024-2026' },
       { title: 'Diplomado en Auditoría Médica', institution: 'UNSAAC · Facultad de Medicina Humana', year: 2021 },
       { title: 'Seminario de Endomedicina · Cannabis y terapias complementarias', institution: 'U. de Antioquia y U. del Cauca, Colombia', year: 2019 },
     ],
