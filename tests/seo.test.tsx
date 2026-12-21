@@ -4,7 +4,9 @@ import sitemap from '@/app/sitemap'
 import robots from '@/app/robots'
 import config from '../next.config'
 import ConsultaPage from '@/app/consulta-cannabis-medicinal/page'
-import { publicMetadata, SITE_URL, CONSULTA_PATH } from '@/lib/seo'
+import { publicMetadata, SITE_URL, CONSULTA_PATH, OG_IMAGE, GOOGLE_MAPS_URL, clinicaJsonLd, medicoJsonLd } from '@/lib/seo'
+import { MEDICO } from '@/lib/home-content'
+import { DOCTORS } from '@/lib/doctors'
 import { precioConsulta } from '@/lib/consulta-pricing'
 
 vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }))
@@ -55,5 +57,27 @@ describe('servicio que se ofrece y reserva', () => {
       expect(screen.getByText(`S/${precioConsulta(modalidad, 'regular', 1)}`)).toBeVisible()
     }
     expect(screen.getByText(/reservar una consulta no garantiza una receta/)).toBeVisible()
+  })
+})
+
+describe('datos para Google e imagen al compartir', () => {
+  it('cada página pública lleva la imagen para compartir', () => {
+    const meta = publicMetadata('/', 'Título', 'Descripción')
+    expect(meta.openGraph?.images).toEqual([OG_IMAGE])
+    expect(meta.twitter).toMatchObject({ card: 'summary_large_image' })
+  })
+
+  it('la ficha del consultorio toma la dirección de MEDICO.direccion, sin copiarla', () => {
+    const clinica = clinicaJsonLd()
+    expect(MEDICO.direccion.startsWith(clinica.address.streetAddress)).toBe(true)
+    expect(clinica.hasMap).toBe(GOOGLE_MAPS_URL)
+  })
+
+  it('cada médico tiene sus datos con su CMP', () => {
+    for (const doctor of DOCTORS) {
+      const medico = medicoJsonLd(doctor)
+      expect(medico.identifier[0].value).toBe(doctor.cmp)
+      expect(medico.url).toBe(`${SITE_URL}/medicos/${doctor.slug}`)
+    }
   })
 })

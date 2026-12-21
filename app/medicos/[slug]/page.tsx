@@ -9,6 +9,7 @@ import ProfessionalPost from '@/app/components/ProfessionalPost'
 import { localizedMetadata } from '@/lib/localized-metadata'
 import { getLocale } from '@/lib/locale-server'
 import { translate } from '@/lib/i18n'
+import { medicoJsonLd, jsonLdHtml } from '@/lib/seo'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -32,6 +33,7 @@ export default async function DoctorPage({ params }: Props) {
   return (
     <main className="public-page min-h-screen pb-24 bg-ink text-white">
       <Nav contact />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(medicoJsonLd(doctor)) }} />
       <div className="max-w-5xl mx-auto px-4 py-16">
         <Link
           href="/medicos"

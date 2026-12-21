@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { T } from '@/app/components/Language'
+import { GOOGLE_MAPS_URL } from '@/lib/seo'
 
 // Sin testimonios de pacientes en la portada (art. 75 del Código de Ética del CMP): solo un enlace
 // neutral a la ficha de Google Maps, donde cada visitante lee las opiniones por su cuenta. Decisión de Carlos, 2026-12-21.
@@ -9,7 +10,7 @@ export function OpinionGoogle() {
       <h2 id="opinion-google" className="text-xs font-mono uppercase tracking-widest"><T>Opiniones en Google</T></h2>
       <div className="md:col-span-2">
         <p className="text-muted leading-relaxed"><T>Las opiniones sobre EVIPro están publicadas en Google Maps.</T></p>
-        <a href="https://www.google.com/maps?cid=9799105249851497043" target="_blank" rel="noopener noreferrer" className="inline-block text-brand underline text-sm mt-5"><T>Ver opiniones en Google Maps ↗</T></a>
+        <a href={GOOGLE_MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-block text-brand underline text-sm mt-5"><T>Ver opiniones en Google Maps ↗</T></a>
       </div>
     </div>
   </section>

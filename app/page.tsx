@@ -3,6 +3,7 @@ import Nav from '@/app/components/Nav'
 import { OpinionGoogle, DudasViajero } from '@/app/components/home/Comunidad'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { META_PORTADA } from '@/lib/home-content'
+import { clinicaJsonLd, jsonLdHtml } from '@/lib/seo'
 import {
   Modalidades, CierreConsulta, Hero, Participar, QuienTeAtiende,
   OtrasEspecialidades, Membresia, Preguntas,
@@ -32,6 +33,7 @@ export default async function Home() {
   return (
     <main className="public-page home-page min-h-screen pb-24 bg-ink text-white">
       <Nav contact />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(clinicaJsonLd()) }} />
       <Hero />
       <Membresia desde={precios.evipro} basica={precios.basica} />
       <Modalidades />
