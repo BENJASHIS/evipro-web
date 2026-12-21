@@ -1,6 +1,7 @@
 import WhatsAppContact from '@/app/components/WhatsAppContact'
 import { T } from '@/app/components/Language'
 import Link from 'next/link'
+import EnlaceIdioma from '@/app/components/EnlaceIdioma'
 import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { DOCTORS } from '@/lib/doctors'
@@ -230,7 +231,7 @@ export function Participar() {
     { titulo: 'Soy médico o profesional', texto: 'Propón atención, educación o una colaboración desde tu área. Evaluaremos tu experiencia y el alcance de tu propuesta.', enlace: 'Presentar mi propuesta' },
     { titulo: 'Represento una organización', texto: 'Conversemos sobre alianzas o propuestas de patrocinio. Cada colaboración requiere evaluación y un acuerdo de alcance.', enlace: 'Proponer una colaboración' },
   ]
-  return <section className={SECCION}><div className={CAJA}><p className={ROTULO}><T>{"Construyamos juntos"}</T></p><h2 className="text-3xl md:text-4xl font-serif mb-10"><T>{"También puedes aportar lo que sabes."}</T></h2><div className="grid md:grid-cols-2 gap-10">{caminos.map(c => <article key={c.titulo} className="border-t border-subtle pt-6"><h3 className="text-xl mb-3"><T>{c.titulo}</T></h3><p className="text-muted leading-relaxed mb-5"><T>{c.texto}</T></p><Link href="/aliados#propuesta" className="text-brand underline"><T>{c.enlace}</T> →</Link></article>)}</div><p className="text-muted text-sm mt-10"><T>{"El apoyo y los patrocinios no determinan las recomendaciones médicas. Los aliados actuales se presentan por separado."}</T></p><Link href="/aliados" className="inline-block text-brand mt-4 underline"><T>{"Conocer a los aliados →"}</T></Link><p className="text-muted text-sm mt-10"><T>{"¿Trabajas en salud y quieres usar mejor la IA?"}</T></p><Link href="/ia-en-salud" className="inline-block text-brand mt-2 underline"><T>{"Ver la asesoría en IA para equipos de salud →"}</T></Link></div></section>
+  return <section className={SECCION}><div className={CAJA}><p className={ROTULO}><T>{"Construyamos juntos"}</T></p><h2 className="text-3xl md:text-4xl font-serif mb-10"><T>{"También puedes aportar lo que sabes."}</T></h2><div className="grid md:grid-cols-2 gap-10">{caminos.map(c => <article key={c.titulo} className="border-t border-subtle pt-6"><h3 className="text-xl mb-3"><T>{c.titulo}</T></h3><p className="text-muted leading-relaxed mb-5"><T>{c.texto}</T></p><Link href="/aliados#propuesta" className="text-brand underline"><T>{c.enlace}</T> →</Link></article>)}</div><p className="text-muted text-sm mt-10"><T>{"El apoyo y los patrocinios no determinan las recomendaciones médicas. Los aliados actuales se presentan por separado."}</T></p><Link href="/aliados" className="inline-block text-brand mt-4 underline"><T>{"Conocer a los aliados →"}</T></Link><p className="text-muted text-sm mt-10"><T>{"¿Trabajas en salud y quieres usar mejor la IA?"}</T></p><EnlaceIdioma href="/ia-en-salud" className="inline-block text-brand mt-2 underline"><T>{"Ver la asesoría en IA para equipos de salud →"}</T></EnlaceIdioma></div></section>
 }
 
 export function Modalidades() {
@@ -256,7 +257,7 @@ export function Modalidades() {
             </article>
           ))}
         </div>
-        <Link href="/consulta-cannabis-medicinal" className="inline-block mt-10 underline underline-offset-4 text-sm"><T>{"Ver qué incluye la consulta y las tarifas de seguimiento"}</T></Link>
+        <EnlaceIdioma href="/consulta-cannabis-medicinal" className="inline-block mt-10 underline underline-offset-4 text-sm"><T>{"Ver qué incluye la consulta y las tarifas de seguimiento"}</T></EnlaceIdioma>
       </div>
     </section>
   )

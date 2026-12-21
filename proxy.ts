@@ -21,10 +21,26 @@ function versionEnIngles(request: NextRequest) {
   return response
 }
 
+/** La dirección en español de una página con versión /en/ siempre se ve en español,
+ *  aunque la cookie recuerde el inglés, y desde ahí recuerda el español (como /en/ el inglés). */
+function versionEnEspanol(request: NextRequest) {
+  if (!EN_PATHS.includes(request.nextUrl.pathname)) return null
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set(URL_LOCALE_HEADER, 'es')
+  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  response.cookies.set(LOCALE_COOKIE, 'es', {
+    httpOnly: true, sameSite: 'lax', secure: request.nextUrl.protocol === 'https:',
+    path: '/', maxAge: 60 * 60 * 24 * 365,
+  })
+  return response
+}
+
 export async function proxy(request: NextRequest) {
   if (request.nextUrl.pathname.startsWith('/en/')) {
     return versionEnIngles(request) ?? NextResponse.next()
   }
+  const enEspanol = versionEnEspanol(request)
+  if (enEspanol) return enEspanol
 
   let supabaseResponse = NextResponse.next({ request })
 
@@ -74,5 +90,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/miembros/:path*', '/admin/:path*', '/login', '/registro', '/en/:path*'],
+  // Las direcciones en español de EN_PATHS (lib/seo.ts) van una por una: el matcher no acepta variables.
+  matcher: ['/miembros/:path*', '/admin/:path*', '/login', '/registro', '/en/:path*',
+    '/consulta-cannabis-medicinal', '/altura', '/dudas-del-viajero', '/ia-en-salud'],
 }

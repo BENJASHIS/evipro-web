@@ -1,6 +1,6 @@
-import Link from 'next/link'
 import { T } from '@/app/components/Language'
 import { GOOGLE_MAPS_URL } from '@/lib/seo'
+import EnlaceIdioma from '@/app/components/EnlaceIdioma'
 
 // Sin testimonios de pacientes en la portada (art. 75 del Código de Ética del CMP): solo un enlace
 // neutral a la ficha de Google Maps, donde cada visitante lee las opiniones por su cuenta. Decisión de Carlos, 2026-12-21.
@@ -25,7 +25,7 @@ export function DudasViajero() {
       </div>
       <div>
         <p className="text-muted leading-relaxed"><T>Lee las preguntas frecuentes y envíanos una duda general. Estamos construyendo un espacio útil para quienes visitan Cusco y los Andes, sin necesidad de registrarse.</T></p>
-        <Link href="/dudas-del-viajero" className="inline-block text-brand underline mt-5"><T>Explorar Dudas del viajero →</T></Link>
+        <EnlaceIdioma href="/dudas-del-viajero" className="inline-block text-brand underline mt-5"><T>Explorar Dudas del viajero →</T></EnlaceIdioma>
       </div>
     </div>
   </section>

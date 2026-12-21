@@ -8,6 +8,11 @@ export const CONSULTA_PATH = '/consulta-cannabis-medicinal'
  *  versiones. El resto cambia de idioma en la misma dirección, como antes. */
 export const EN_PATHS = [CONSULTA_PATH, '/altura', '/dudas-del-viajero', '/ia-en-salud']
 export const enPath = (path: string) => `/en${path}`
+/** En inglés, los enlaces a una página con dirección /en/… van a esa dirección. */
+export function rutaEnIdioma(href: string, locale: string) {
+  const [ruta, resto] = href.split(/(?=[#?])/, 2)
+  return locale === 'en' && EN_PATHS.includes(ruta) ? enPath(ruta) + (resto ?? '') : href
+}
 /** Lo pone proxy.ts al servir una dirección /en/…: manda sobre la cookie de idioma. */
 export const URL_LOCALE_HEADER = 'x-evipro-url-locale'
 

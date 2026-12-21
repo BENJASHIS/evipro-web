@@ -3,7 +3,7 @@ import { Geist, Geist_Mono, Lora } from "next/font/google";
 import AnaliticaVercel from '@/app/components/AnaliticaVercel';
 import Script from 'next/script';
 import { MEDICO } from '@/lib/home-content';
-import { SITE_URL } from '@/lib/seo';
+import { SITE_URL, rutaEnIdioma } from '@/lib/seo';
 import "./globals.css";
 import { getLocale } from '@/lib/locale-server';
 import { translate } from '@/lib/i18n';
@@ -113,9 +113,9 @@ if (!location.pathname.startsWith('/g/')) gtag('config', '${GA_ID}');`}
             {/* Links legales */}
             <div className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-xs font-mono text-faint">
               <span>© {new Date().getFullYear()} EVIPro · RUC 10439904572</span>
-              <a href="/dudas-del-viajero" className="hover:text-white transition-colors"><T>Dudas del viajero</T></a>
+              <a href={rutaEnIdioma('/dudas-del-viajero', locale)} className="hover:text-white transition-colors"><T>Dudas del viajero</T></a>
               <a href="/aliados#propuesta" className="hover:text-white transition-colors"><T>{"Trabaja con nosotros"}</T></a>
-              <a href="/ia-en-salud" className="hover:text-white transition-colors"><T>{"Asesoría en IA"}</T></a>
+              <a href={rutaEnIdioma('/ia-en-salud', locale)} className="hover:text-white transition-colors"><T>{"Asesoría en IA"}</T></a>
               <a href="/terminos" className="hover:text-white transition-colors"><T>{"Términos y Condiciones"}</T></a>
               <a href="/politica-devoluciones" className="hover:text-white transition-colors"><T>{"Política de Cancelaciones"}</T></a>
               <a href="/libro-reclamaciones" className="hover:text-white transition-colors"><T>{"Libro de Reclamaciones"}</T></a>

@@ -52,8 +52,9 @@ export function LanguageSelect() {
           const elegido = event.target.value
           const enIngles = pathname.startsWith('/en/')
           const base = enIngles ? pathname.slice(3) : pathname
+          // Carga completa: con router.push el layout (que guarda el idioma) no se vuelve a pintar.
           if (EN_PATHS.includes(base) && (elegido === 'en') !== enIngles) {
-            router.push(elegido === 'en' ? enPath(base) : base)
+            window.location.assign(elegido === 'en' ? enPath(base) : base)
           } else router.refresh()
         } catch { setError(true) }
         finally { setBusy(false) }
