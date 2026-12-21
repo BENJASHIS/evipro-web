@@ -10,7 +10,7 @@ import { MEDICO } from '@/lib/home-content'
 import { DOCTORS } from '@/lib/doctors'
 import { precioConsulta } from '@/lib/consulta-pricing'
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }), usePathname: () => '/' }))
 
 describe('descubrimiento público sin indexar áreas operativas', () => {
   it('publica URLs únicas sin tokens, formularios ni redirects', () => {
