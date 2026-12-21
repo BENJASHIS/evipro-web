@@ -50,8 +50,10 @@ export function LanguageSelect() {
           if (!response.ok) throw new Error('locale')
           // En las páginas con dirección propia en inglés, el idioma va en la dirección.
           const elegido = event.target.value
-          const enIngles = pathname.startsWith('/en/')
-          const base = enIngles ? pathname.slice(3) : pathname
+          // La dirección real del navegador: usePathname da la ruta interna tras la reescritura de /en/…
+          const actual = typeof window === 'undefined' ? pathname : window.location.pathname
+          const enIngles = actual.startsWith('/en/')
+          const base = enIngles ? actual.slice(3) : actual
           // Carga completa: con router.push el layout (que guarda el idioma) no se vuelve a pintar.
           if (EN_PATHS.includes(base) && (elegido === 'en') !== enIngles) {
             window.location.assign(elegido === 'en' ? enPath(base) : base)
