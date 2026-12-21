@@ -62,10 +62,8 @@ export const DOCTORS: Doctor[] = [
       { title: 'Diplomado en Salud Mental y Psiquiatría', institution: 'UNSAAC · Facultad de Medicina Humana', year: 2026 },
       // Los niveles en una línea, no en tres: el rango se lee como una
       // progresión sostenida en vez de tres cursos repitiendo el mismo título.
-      // El avanzado va como "en curso" y NO como terminado: a agosto de 2026
-      // faltan dos clases y esperan que reabran. Darlo por completado sería
-      // declarar una credencial que aún no existe.
-      { title: 'Inteligencia Artificial en Salud · introductorio e intermedio, avanzado en curso',
+      // Avanzado: examen aprobado y certificado en trámite (Carlos, 2026-12-21).
+      { title: 'Inteligencia Artificial en Salud · introductorio, intermedio y avanzado',
         institution: 'INSN San Borja · 2024-2025' },
       { title: 'Diplomado en Auditoría Médica', institution: 'UNSAAC · Facultad de Medicina Humana', year: 2021 },
       { title: 'Seminario de Endomedicina · Cannabis y terapias complementarias', institution: 'U. de Antioquia y U. del Cauca, Colombia', year: 2019 },
