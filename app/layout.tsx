@@ -115,6 +115,7 @@ if (!location.pathname.startsWith('/g/')) gtag('config', '${GA_ID}');`}
               <span>© {new Date().getFullYear()} EVIPro · RUC 10439904572</span>
               <a href="/dudas-del-viajero" className="hover:text-white transition-colors"><T>Dudas del viajero</T></a>
               <a href="/aliados#propuesta" className="hover:text-white transition-colors"><T>{"Trabaja con nosotros"}</T></a>
+              <a href="/ia-en-salud" className="hover:text-white transition-colors"><T>{"Asesoría en IA"}</T></a>
               <a href="/terminos" className="hover:text-white transition-colors"><T>{"Términos y Condiciones"}</T></a>
               <a href="/politica-devoluciones" className="hover:text-white transition-colors"><T>{"Política de Cancelaciones"}</T></a>
               <a href="/libro-reclamaciones" className="hover:text-white transition-colors"><T>{"Libro de Reclamaciones"}</T></a>

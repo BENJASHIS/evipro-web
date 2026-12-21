@@ -6,7 +6,7 @@ export const CONSULTA_PATH = '/consulta-cannabis-medicinal'
 
 /** Páginas con dirección propia en inglés (/en/…), para que Google lea las dos
  *  versiones. El resto cambia de idioma en la misma dirección, como antes. */
-export const EN_PATHS = [CONSULTA_PATH, '/altura', '/dudas-del-viajero']
+export const EN_PATHS = [CONSULTA_PATH, '/altura', '/dudas-del-viajero', '/ia-en-salud']
 export const enPath = (path: string) => `/en${path}`
 /** Lo pone proxy.ts al servir una dirección /en/…: manda sobre la cookie de idioma. */
 export const URL_LOCALE_HEADER = 'x-evipro-url-locale'

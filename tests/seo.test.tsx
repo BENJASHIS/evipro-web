@@ -38,7 +38,7 @@ describe('descubrimiento público sin indexar áreas operativas', () => {
   })
 
   it('cada canonical identifica la página, sin enviar todas a la portada', () => {
-    for (const path of ['/', CONSULTA_PATH, '/planes', '/medicos/dr-jara']) {
+    for (const path of ['/', CONSULTA_PATH, '/planes', '/medicos/dr-jara', '/ia-en-salud']) {
       const meta = publicMetadata(path, 'Título', 'Descripción')
       expect(meta.alternates?.canonical).toBe(new URL(path, SITE_URL).toString())
     }
