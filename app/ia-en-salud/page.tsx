@@ -68,7 +68,7 @@ export default function IaEnSalud() {
 
       <section aria-labelledby="por-que" className="border-t border-subtle mt-14 pt-10 max-w-3xl">
         <h2 id="por-que" className="font-serif text-3xl mb-6"><T>{"Quién te asesora"}</T></h2>
-        <p className="text-muted leading-relaxed"><T>{"Soy el Dr. Carlos Jara (CMP 82817), médico auditor. Desarrollo mis propias herramientas: la plataforma EVIPro y una herramienta para la auditoría de expedientes. Me formé en Inteligencia Artificial en Salud en el INSN San Borja (niveles introductorio e intermedio; el avanzado, en curso) y en Auditoría Médica en la UNSAAC."}</T></p>
+        <p className="text-muted leading-relaxed"><T>{"Soy el Dr. Carlos Jara (CMP 82817), médico auditor. Desarrollo mis propias herramientas: la plataforma EVIPro y una herramienta para la auditoría de expedientes. Me formé en Inteligencia Artificial en Salud en el INSN San Borja, hasta el nivel avanzado, y en Auditoría Médica en la UNSAAC."}</T></p>
       </section>
 
       <section aria-labelledby="formatos" className="border-t border-subtle mt-14 pt-10">
