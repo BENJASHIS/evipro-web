@@ -4,7 +4,7 @@ import sitemap from '@/app/sitemap'
 import robots from '@/app/robots'
 import config from '../next.config'
 import ConsultaPage from '@/app/consulta-cannabis-medicinal/page'
-import { publicMetadata, SITE_URL, CONSULTA_PATH, OG_IMAGE, GOOGLE_MAPS_URL } from '@/lib/seo'
+import { publicMetadata, SITE_URL, CONSULTA_PATH, OG_IMAGE, GOOGLE_MAPS_URL, EN_PATHS } from '@/lib/seo'
 import { clinicaJsonLd, medicoJsonLd } from '@/lib/datos-estructurados'
 import { MEDICO } from '@/lib/home-content'
 import { DOCTORS } from '@/lib/doctors'
@@ -79,6 +79,16 @@ describe('datos para Google e imagen al compartir', () => {
       const medico = medicoJsonLd(doctor)
       expect(medico.identifier[0].value).toBe(doctor.cmp)
       expect(medico.url).toBe(`${SITE_URL}/medicos/${doctor.slug}`)
+    }
+  })
+})
+
+describe('versión en inglés con dirección propia', () => {
+  it('el sitemap publica /en/… para consulta, altura y dudas del viajero, con hreflang', () => {
+    const entradas = sitemap()
+    for (const path of EN_PATHS) {
+      const en = entradas.find(e => e.url === `${SITE_URL}/en${path}`)
+      expect(en?.alternates?.languages).toEqual({ 'es-PE': `${SITE_URL}${path}`, en: `${SITE_URL}/en${path}` })
     }
   })
 })

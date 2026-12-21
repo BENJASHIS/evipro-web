@@ -1,7 +1,7 @@
 import {afterEach,expect,it,vi} from 'vitest'
 import {cleanup,render,screen} from '@testing-library/react'
 import {LanguageProvider} from '@/app/components/Language'
-vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'en'}))
+vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'en', getUrlLocale: async () => null}))
 vi.mock('@/lib/supabase-server',()=>({createServerSupabaseClient:async()=>({auth:{getUser:async()=>({data:{user:{id:'u'}}})},from:()=>({select:()=>({not:()=>({order:()=>({limit:async()=>({data:[]})})})})})}),createServiceClient:vi.fn()}))
 vi.mock('@/lib/member-access',async(original)=>({...await original<typeof import('@/lib/member-access')>(),getMemberAccess:async()=>({hasActiveMembership:true,adminPreview:false})}))
 import Content from '@/app/miembros/contenido/page'

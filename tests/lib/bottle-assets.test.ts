@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import manifest from '@/private/frasco/manifest.json'
 import { NOINDEX_ROUTES } from '@/lib/seo'
-vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'es'}))
+vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'es', getUrlLocale: async () => null}))
 import { GET } from '@/app/frasco/visor/[...asset]/route'
 const request = (asset:string[])=>GET(new Request(`http://localhost/frasco/visor/${asset.join('/')}`),{params:Promise.resolve({asset})})
 

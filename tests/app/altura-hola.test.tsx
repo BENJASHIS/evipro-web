@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@/app/components/Nav', () => ({ default: () => null }))
 const idioma = vi.hoisted(() => ({ actual: 'es' as 'es' | 'en' }))
-vi.mock('@/lib/locale-server', () => ({ getLocale: async () => idioma.actual }))
+vi.mock('@/lib/locale-server', () => ({ getLocale: async () => idioma.actual, getUrlLocale: async () => null }))
 import AlturaPage, { generateMetadata } from '@/app/altura/page'
 import HolaPage from '@/app/hola/page'
 import sitemap from '@/app/sitemap'

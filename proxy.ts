@@ -1,8 +1,31 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { BOTTLE_PATH, memberReturnPath } from './lib/member-return'
+import { EN_PATHS, URL_LOCALE_HEADER } from './lib/seo'
+import { LOCALE_COOKIE } from './lib/i18n'
+
+/** /en/consulta-cannabis-medicinal sirve la misma página en inglés, con su propia
+ *  dirección para Google. Recuerda el inglés para las páginas siguientes. */
+function versionEnIngles(request: NextRequest) {
+  const destino = request.nextUrl.pathname.slice(3)
+  if (!EN_PATHS.includes(destino)) return null
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set(URL_LOCALE_HEADER, 'en')
+  const url = request.nextUrl.clone()
+  url.pathname = destino
+  const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } })
+  response.cookies.set(LOCALE_COOKIE, 'en', {
+    httpOnly: true, sameSite: 'lax', secure: request.nextUrl.protocol === 'https:',
+    path: '/', maxAge: 60 * 60 * 24 * 365,
+  })
+  return response
+}
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/en/')) {
+    return versionEnIngles(request) ?? NextResponse.next()
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -51,5 +74,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/miembros/:path*', '/admin/:path*', '/login', '/registro'],
+  matcher: ['/miembros/:path*', '/admin/:path*', '/login', '/registro', '/en/:path*'],
 }

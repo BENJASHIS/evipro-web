@@ -4,6 +4,13 @@ import type { Metadata } from 'next'
 export const SITE_URL = 'https://www.evipro.pe'
 export const CONSULTA_PATH = '/consulta-cannabis-medicinal'
 
+/** Páginas con dirección propia en inglés (/en/…), para que Google lea las dos
+ *  versiones. El resto cambia de idioma en la misma dirección, como antes. */
+export const EN_PATHS = [CONSULTA_PATH, '/altura', '/dudas-del-viajero']
+export const enPath = (path: string) => `/en${path}`
+/** Lo pone proxy.ts al servir una dirección /en/…: manda sobre la cookie de idioma. */
+export const URL_LOCALE_HEADER = 'x-evipro-url-locale'
+
 /** Imagen al compartir en WhatsApp, Facebook y otras redes (1200 × 630). */
 export const OG_IMAGE = {
   url: '/images/og-evipro.png', width: 1200, height: 630,

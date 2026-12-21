@@ -1,8 +1,9 @@
 'use client'
 
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { translate, type Locale } from '@/lib/i18n'
+import { EN_PATHS, enPath } from '@/lib/seo'
 
 const LanguageContext = createContext<Locale>('es')
 
@@ -29,6 +30,7 @@ export function T({ children, values }: { children: string; values?: Record<stri
 export function LanguageSelect() {
   const { locale } = useLanguage()
   const router = useRouter()
+  const pathname = usePathname() ?? ''
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   return <div className="flex flex-col items-end shrink-0">
@@ -46,7 +48,13 @@ export function LanguageSelect() {
             body: JSON.stringify({ locale: event.target.value }),
           })
           if (!response.ok) throw new Error('locale')
-          router.refresh()
+          // En las páginas con dirección propia en inglés, el idioma va en la dirección.
+          const elegido = event.target.value
+          const enIngles = pathname.startsWith('/en/')
+          const base = enIngles ? pathname.slice(3) : pathname
+          if (EN_PATHS.includes(base) && (elegido === 'en') !== enIngles) {
+            router.push(elegido === 'en' ? enPath(base) : base)
+          } else router.refresh()
         } catch { setError(true) }
         finally { setBusy(false) }
       }}

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next'
 import { DOCTORS } from '@/lib/doctors'
-import { CONSULTA_PATH, SITE_URL } from '@/lib/seo'
+import { CONSULTA_PATH, EN_PATHS, enPath, SITE_URL } from '@/lib/seo'
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Solo páginas públicas canónicas. Sin fechas de modificación inventadas,
@@ -10,5 +10,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/terminos', '/politica-devoluciones',
     ...DOCTORS.map(doctor => `/medicos/${doctor.slug}`),
   ]
-  return paths.map(path => ({ url: new URL(path, SITE_URL).toString() }))
+  const url = (path: string) => new URL(path, SITE_URL).toString()
+  // Las páginas con versión en inglés declaran las dos direcciones (hreflang).
+  const idiomas = (path: string) => EN_PATHS.includes(path)
+    ? { alternates: { languages: { 'es-PE': url(path), en: url(enPath(path)) } } }
+    : {}
+  return [
+    ...paths.map(path => ({ url: url(path), ...idiomas(path) })),
+    ...EN_PATHS.map(path => ({ url: url(enPath(path)), ...idiomas(path) })),
+  ]
 }
