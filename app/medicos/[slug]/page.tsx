@@ -22,7 +22,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const doctor = DOCTORS.find(d => d.slug === slug)
   if (!doctor) return {}
   const locale = await getLocale()
-  return localizedMetadata(`/medicos/${doctor.slug}`, `${doctor.name} · EVIPro`, translate(locale, doctor.bio).slice(0, 160))
+  const metadata = await localizedMetadata(`/medicos/${doctor.slug}`, `${doctor.name} · EVIPro`, translate(locale, doctor.bio).slice(0, 160))
+  // Al compartir un perfil se ve la foto de ese médico, no la imagen general (que nombra al Dr. Jara).
+  const foto = { url: doctor.photo, width: doctor.photoWidth, height: doctor.photoHeight, alt: doctor.name }
+  return { ...metadata, openGraph: { ...metadata.openGraph, images: [foto] }, twitter: { ...metadata.twitter, card: 'summary', images: [doctor.photo] } }
 }
 
 export default async function DoctorPage({ params }: Props) {
