@@ -50,7 +50,7 @@ it('SDF real: hidroxilos de fenol, dos en CBD, uno en THC y THCA (sin el OH del 
 })
 
 it('las alternativas 2D de THC y CBD usan los dibujos hechos con datos de PubChem', () => {
-  for (const [id, hash] of Object.entries({'thc': '834b70ee2096f83c224b9eeeaa837eeb72d0eac93f962cede86ba9ba85c4566e', 'cbd': '13089de1d0572b12fd295ee894917ff00713041a61633eacfb7ef154f7db7a44'})) {
+  for (const [id, hash] of Object.entries({'thc': 'd1aa4301703aea8871fe401610a020f499e6ea2de0ed529ed52b235805ee92d6', 'cbd': '91443a973522ca41fbca76622f2fb161776be52adf450f2c24904e3f825950c4'})) {
     expect(createHash('sha256').update(readFileSync(`public/moleculas/${id}.png`)).digest('hex')).toBe(hash)
   }
 })

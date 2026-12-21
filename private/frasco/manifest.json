@@ -4,7 +4,7 @@
   "files": {
     "index.html": {
       "type": "text/html; charset=utf-8",
-      "sha256": "88ee170826819e42a35d25d518806ef2f59d964df6e5e84a9f3ae2bfb08e89a7"
+      "sha256": "645c62a44d9553a7bf322785b147c88c9d09d9c539e94ab5502fffe935589134"
     },
     "style.css": {
       "type": "text/css; charset=utf-8",
@@ -60,11 +60,11 @@
     },
     "assets/cbd-reference.svg": {
       "type": "image/svg+xml",
-      "sha256": "6aaf2f4479163e6d964a4836d3f1da1e6ec0d4be25b57dd36d444e277c2cfb19"
+      "sha256": "fbadaede292dbb8649ce810417c05669d06666092a6a4ff1d6545a51982ca212"
     },
     "assets/thc-reference.svg": {
       "type": "image/svg+xml",
-      "sha256": "fad064f31a5bda242c5c36652a00c816b9fc4ce4c12dfa82f9a20d9f37df53d3"
+      "sha256": "e99635f54cd9fc15eecc3787a21e201c8e97d2c34082fd8785c2adb75a6274b6"
     },
     "vendor/THREE-LICENSE.txt": {
       "type": "text/plain; charset=utf-8",
@@ -72,7 +72,7 @@
     },
     "index-en.html": {
       "type": "text/html; charset=utf-8",
-      "sha256": "a52588b1409e21c79a824d52820649f2d7bf2780a8e8ebfe95ff086da91ef79a"
+      "sha256": "ec19207199bd9d6f89236eae620c9350192a86803c5752b0ffffe46a955b3a14"
     },
     "app-en.js": {
       "type": "text/javascript; charset=utf-8",

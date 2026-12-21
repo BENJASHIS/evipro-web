@@ -4,6 +4,8 @@
 
 Carlos pidió no citar Wikipedia/Wikimedia en la web. Los dos dibujos 2D (CBD y THC) se rehicieron con RDKit a partir de los SDF de PubChem de `public/moleculas/{cbd,thc}.sdf` (estereoquímica del 3D, coordenadas 2D de RDKit), y se citan PubChem CID 644019 y 16078. Se cambiaron aquí directamente: `private/frasco/assets/*-reference.svg`, pies de figura de `index(-en).html`, versión de caché en `app(-en).js`, hashes del manifiesto y `public/moleculas/{cbd,thc}.png`. **Pendiente en el repo hermano** `prototypes/cannavital-3d`: aplicar el mismo cambio antes del próximo `sync-bottle-viewer.mjs`, o el sync traerá de vuelta los dibujos y créditos anteriores.
 
+Ajuste del mismo día, también pedido de Carlos: cada dibujo lleva su nombre (CBD, THC) dentro de la imagen, y el diálogo «CBD y THC, en plano» suma una línea sobre la diferencia (anillo con oxígeno cerrado en el THC, abierto en el CBD; el THC es intoxicante y el CBD no), en español e inglés. Script: RDKit `DrawMolecule(mol, legend=...)`, SVG 620×380 y PNG 900×540. El repo hermano necesita también este ajuste.
+
 ## V11 (anterior): referencias Wikipedia
 
 ## V11 — corrección gráfica de Carlos, 2026-11-08

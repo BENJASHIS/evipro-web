@@ -47,8 +47,8 @@ it('todos los recursos del paquete coinciden con su manifiesto',async()=>{
 it('sirve los dibujos hechos con datos de PubChem, fijados por versión',async()=>{
   const { createHash } = await import('node:crypto')
   for(const [name,hash] of Object.entries({
-    cbd:'6aaf2f4479163e6d964a4836d3f1da1e6ec0d4be25b57dd36d444e277c2cfb19',
-    thc:'fad064f31a5bda242c5c36652a00c816b9fc4ce4c12dfa82f9a20d9f37df53d3',
+    cbd:'fbadaede292dbb8649ce810417c05669d06666092a6a4ff1d6545a51982ca212',
+    thc:'e99635f54cd9fc15eecc3787a21e201c8e97d2c34082fd8785c2adb75a6274b6',
   })) {
     const response=await request(['assets',`${name}-reference.svg`])
     expect(createHash('sha256').update(new Uint8Array(await response.arrayBuffer())).digest('hex')).toBe(hash)
