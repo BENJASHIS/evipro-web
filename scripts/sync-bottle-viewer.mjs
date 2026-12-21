@@ -60,6 +60,6 @@ for (const file of ['index.html','app.js','learning.js','composition.js','label-
 await writeFile(path.join(target,'manifest.json'),JSON.stringify(manifest,null,2)+'\n');
 // Las alternativas públicas 2D ya existentes comparten los mismos dibujos.
 for (const kind of ['cbd','thc']) {
-  await writeFile(path.join(root,'public/moleculas',`${kind}.png`), await readFile(path.join(source,'assets/wikipedia',`${kind}.png`)));
+  await writeFile(path.join(root,'public/moleculas',`${kind}.png`), await readFile(path.join(source,'assets/pubchem',`${kind}.png`)));
 }
 console.log(`Visor privado sincronizado: ${Object.keys(manifest.files).length} archivos, sin CDN ni datos clínicos.`);
