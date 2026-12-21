@@ -15,6 +15,7 @@ const PARA_QUIEN = [
   'IPRESS y equipos de gestión',
   'Equipos de auditoría médica y de seguros',
   'Colegas que quieren usar la IA en su práctica',
+  'Negocios y equipos de otros rubros que quieren ordenar sus procesos',
 ]
 
 const QUE_OFREZCO = [
@@ -58,6 +59,11 @@ export default function IaEnSalud() {
             <p className="text-muted leading-relaxed"><T>{item.texto}</T></p>
           </article>)}
         </div>
+      </section>
+
+      <section aria-labelledby="otros-rubros" className="public-panel rounded-lg p-6 mt-14 max-w-3xl">
+        <h2 id="otros-rubros" className="font-serif text-2xl mb-3"><T>{"¿Tu equipo no es de salud?"}</T></h2>
+        <p className="text-muted leading-relaxed"><T>{"La salud es mi especialidad, pero la forma de trabajar sirve para cualquier proceso: entender cómo lo hacen hoy, quitar los pasos que sobran y usar la IA donde de verdad ahorra tiempo. Si tienes un negocio o un equipo de otro rubro, también conversemos."}</T></p>
       </section>
 
       <section aria-labelledby="por-que" className="border-t border-subtle mt-14 pt-10 max-w-3xl">
