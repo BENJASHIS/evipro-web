@@ -206,7 +206,7 @@ export const MEDICO = {
 export const MEMBRESIA = {
   titulo: '¿Vas a venir más de una vez?',
   texto:
-    'La membresía EVIPro abre tu panel de seguimiento, herramientas para miembros y mejores tarifas entre visitas',
+    'La membresía EVIPro abre tu panel de seguimiento y herramientas para cuidar tu tratamiento entre consultas',
   cta: 'Ver membresía y herramientas',
 }
 

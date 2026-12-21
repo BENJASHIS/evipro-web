@@ -205,7 +205,7 @@ export default async function PlanesPage() {
           <article id="evipro" className="public-panel scroll-mt-8 border border-brand/40 rounded-lg p-6 bg-brand/5">
             <p className="text-xs font-mono text-brand uppercase tracking-widest mb-3"><T>{"2 · Más útil para seguimiento"}</T></p>
             <h3 className="text-xl font-light mb-2"><T>{"Membresía EVIPro"}</T></h3>
-            <p className="text-muted text-sm leading-relaxed mb-4"><T>{"Para pacientes que van a continuar: herramientas, descuentos fuertes, seguimiento y coordinación documentaria cuando el plan lo incluye."}</T></p>
+            <p className="text-muted text-sm leading-relaxed mb-4"><T>{"Para pacientes que van a continuar: herramientas, seguimiento y coordinación documentaria cuando el plan lo incluye."}</T></p>
             <CheckList
               items={[
                 'Herramientas para miembros y calculadora cannabinoide en preparación',
