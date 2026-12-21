@@ -4,9 +4,22 @@ import { localizedMetadata } from '@/lib/localized-metadata'
 
 // Asesoría en IA y procesos para equipos de salud (Carlos, 2026-12-21). No es
 // atención médica: va aparte de la consulta y no lleva precios ni promociones.
-export const generateMetadata = () => localizedMetadata('/ia-en-salud',
-  'Asesoría en inteligencia artificial para salud | EVIPro',
-  'Asesoría para consultorios, clínicas y equipos de auditoría médica que quieren usar la IA con criterio clínico y mejorar sus procesos, cuidando los datos de los pacientes.')
+// Imagen propia al compartir: la general de la web habla de la consulta de cannabis.
+const IMAGEN = {
+  url: '/images/og-ia-en-salud.png', width: 1200, height: 630,
+  alt: 'EVIPro · Asesoría en IA y procesos · Dr. Carlos Jara, CMP 82817',
+}
+
+export async function generateMetadata() {
+  const metadata = await localizedMetadata('/ia-en-salud',
+    'Asesoría en inteligencia artificial para salud | EVIPro',
+    'Asesoría para consultorios, clínicas y equipos de auditoría médica que quieren usar la IA con criterio clínico y mejorar sus procesos, cuidando los datos de los pacientes.')
+  return {
+    ...metadata,
+    openGraph: { ...metadata.openGraph, images: [IMAGEN] },
+    twitter: { ...metadata.twitter, images: [IMAGEN.url] },
+  }
+}
 
 const CONTACTO = 'mailto:consulta@evipro.pe?subject=Asesor%C3%ADa%20en%20IA'
 
