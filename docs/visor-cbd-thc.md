@@ -1,4 +1,10 @@
-# Visor didáctico CBD/THC — V11: referencias Wikipedia
+# Visor didáctico CBD/THC — V12: dibujos 2D desde PubChem
+
+## V12 — 2026-12-21, pedido de Carlos
+
+Carlos pidió no citar Wikipedia/Wikimedia en la web. Los dos dibujos 2D (CBD y THC) se rehicieron con RDKit a partir de los SDF de PubChem de `public/moleculas/{cbd,thc}.sdf` (estereoquímica del 3D, coordenadas 2D de RDKit), y se citan PubChem CID 644019 y 16078. Se cambiaron aquí directamente: `private/frasco/assets/*-reference.svg`, pies de figura de `index(-en).html`, versión de caché en `app(-en).js`, hashes del manifiesto y `public/moleculas/{cbd,thc}.png`. **Pendiente en el repo hermano** `prototypes/cannavital-3d`: aplicar el mismo cambio antes del próximo `sync-bottle-viewer.mjs`, o el sync traerá de vuelta los dibujos y créditos anteriores.
+
+## V11 (anterior): referencias Wikipedia
 
 ## V11 — corrección gráfica de Carlos, 2026-11-08
 

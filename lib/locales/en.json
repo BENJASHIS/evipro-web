@@ -1113,8 +1113,6 @@
   "PubChem CBD · CID 644019": "PubChem CBD · CID 644019",
   "Δ9-THC · CID 16078": "Δ9-THC · CID 16078",
   ". Comprobación computacional de los datos PubChem: 6 de noviembre de 2026. No equivale a certificación de un lote ni a revisión externa por un químico.": ". Computational verification of PubChem data: November 6, 2026. This does not certify a product batch or constitute an independent review by a chemist.",
-  "Imágenes 2D: originales de Wikipedia/Wikimedia Commons, fijados el 8 de noviembre de 2026:": "2D images: Wikipedia/Wikimedia Commons originals, version pinned on November 8, 2026:",
-  ". Se conserva su dibujo sin redibujarlo; se revisaron visualmente la conectividad y las cuñas.": ". The drawings are preserved without redrawing; connectivity and wedge bonds were visually reviewed.",
   "Uso didáctico en EVIPro. Puedes compartir este enlace: CBD requiere cuenta gratuita; THC y mezclas requieren membresía activa. El tamaño de las moléculas y el color del aceite no representan proporciones ni efectos clínicos.": "For educational use in EVIPro. You can share this link: CBD requires a free account; THC and mixtures require an active membership. Molecule size and oil colour do not represent proportions or clinical effects.",
   "Ir a la calculadora cannabinoide →": "Go to the cannabinoid calculator →",
   "La calculadora está disponible para miembros con membresía activa.": "The calculator is available to members with an active membership.",
@@ -1441,5 +1439,7 @@
   "La salud es mi especialidad, pero la forma de trabajar sirve para cualquier proceso: entender cómo lo hacen hoy, quitar los pasos que sobran y usar la IA donde de verdad ahorra tiempo. Si tienes un negocio o un equipo de otro rubro, también conversemos.": "Healthcare is my specialty, but the approach works for any process: understand how it is done today, remove the steps that aren't needed and use AI where it really saves time. If you run a business or a team in another field, let's talk too.",
   "Capacitación en el momento": "Training on the spot",
   "No dicto cursos aparte. Mientras mejoramos un proceso, enseño a cada persona lo esencial que necesita saber para que funcione, en su propio trabajo y cuando le toca hacerlo.": "I don't run separate courses. While we improve a process, I teach each person the essentials they need for it to work, in their own job and at the moment they need it.",
-  "Para implementar los cambios y ajustarlos con tu equipo, que aprende sobre la marcha.": "To put the changes in place and adjust them with your team, who learn along the way."
+  "Para implementar los cambios y ajustarlos con tu equipo, que aprende sobre la marcha.": "To put the changes in place and adjust them with your team, who learn along the way.",
+  "Imágenes 2D: dibujadas el 21 de diciembre de 2026 a partir de los datos de PubChem (NIH):": "2D images: drawn on December 21, 2026 from PubChem (NIH) data:",
+  ". Se revisaron visualmente la conectividad y la estereoquímica.": ". Connectivity and stereochemistry were checked visually."
 }

@@ -135,7 +135,7 @@ function labelTexture() {
     image.onerror = () => reject(new Error('No se pudieron cargar las ilustraciones de la etiqueta. Recarga el visor.'));
     image.src = url;
   });
-  Promise.all(KINDS.map(kind => load(`./assets/${kind}-reference.svg?v=20261108-wikipedia-v11`))).then(([cbdImage, thcImage]) => {
+  Promise.all(KINDS.map(kind => load(`./assets/${kind}-reference.svg?v=20261221-pubchem-v12`))).then(([cbdImage, thcImage]) => {
     let current = fromHash(location.hash) || composition(10, 0);
     function paint(c) {
       ctx.fillStyle = '#f5f5f5'; ctx.fillRect(0, 0, 4096, 1400);

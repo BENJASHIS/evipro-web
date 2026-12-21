@@ -44,16 +44,17 @@ it('todos los recursos del paquete coinciden con su manifiesto',async()=>{
   expect(createHash('sha256').update(importMap).digest('base64')).toBe(manifest.importMapHash)
 })
 
-it('sirve los dibujos originales de Wikipedia fijados por versión',async()=>{
+it('sirve los dibujos hechos con datos de PubChem, fijados por versión',async()=>{
   const { createHash } = await import('node:crypto')
   for(const [name,hash] of Object.entries({
-    cbd:'3b2d0c811585279139f41b2ccda7866d36511ec480e7a8e6c6026aa3e25fc4ef',
-    thc:'131f76d470e08be8bddbf0cf2c657930fedac8da014d6d6ceb43c7bd7cd4fbe8',
+    cbd:'6aaf2f4479163e6d964a4836d3f1da1e6ec0d4be25b57dd36d444e277c2cfb19',
+    thc:'fad064f31a5bda242c5c36652a00c816b9fc4ce4c12dfa82f9a20d9f37df53d3',
   })) {
     const response=await request(['assets',`${name}-reference.svg`])
     expect(createHash('sha256').update(new Uint8Array(await response.arrayBuffer())).digest('hex')).toBe(hash)
   }
   const html=await (await request(['index.html'])).text()
-  expect(html).toContain('File:Cannabidiol_Structural_formula_V1.svg')
-  expect(html).toContain('File:Tetrahydrocannabinol.svg')
+  expect(html).toContain('pubchem.ncbi.nlm.nih.gov/compound/644019')
+  expect(html).toContain('pubchem.ncbi.nlm.nih.gov/compound/16078')
+  expect(html).not.toMatch(/wikipedia|wikimedia/i)
 })
