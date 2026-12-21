@@ -40,16 +40,18 @@ export function LanguageSelect() {
       disabled={busy}
       className="max-w-32 rounded border border-subtle bg-ink px-2 py-2 text-xs text-white"
       onChange={async event => {
+        // Se lee antes del await: al ser un select controlado, React devuelve su valor
+        // al idioma actual en cuanto termina la parte síncrona del evento.
+        const elegido = event.target.value
         setBusy(true)
         setError(false)
         try {
           const response = await fetch('/api/locale', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ locale: event.target.value }),
+            body: JSON.stringify({ locale: elegido }),
           })
           if (!response.ok) throw new Error('locale')
           // En las páginas con dirección propia en inglés, el idioma va en la dirección.
-          const elegido = event.target.value
           // La dirección real del navegador: usePathname da la ruta interna tras la reescritura de /en/…
           const actual = typeof window === 'undefined' ? pathname : window.location.pathname
           const enIngles = actual.startsWith('/en/')
