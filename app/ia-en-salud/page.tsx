@@ -21,14 +21,13 @@ const PARA_QUIEN = [
 const QUE_OFREZCO = [
   { titulo: 'Diagnóstico de procesos', texto: 'Revisamos juntos cómo trabajan hoy tu agenda, tu historia clínica, la auditoría de expedientes o tus reportes, y dónde la IA ahorra tiempo de verdad.' },
   { titulo: 'Uso seguro de la IA con datos de pacientes', texto: 'Qué se puede compartir con una herramienta de IA y qué no, dentro de la Ley 29733 de Protección de Datos Personales.' },
-  { titulo: 'Talleres prácticos', texto: 'Sesiones para equipos de salud, con ejemplos de su propio trabajo y no ejercicios genéricos.' },
+  { titulo: 'Capacitación en el momento', texto: 'No dicto cursos aparte. Mientras mejoramos un proceso, enseño a cada persona lo esencial que necesita saber para que funcione, en su propio trabajo y cuando le toca hacerlo.' },
   { titulo: 'Herramientas a medida', texto: 'Prototipos sencillos para una tarea concreta de tu equipo, pensados para que los uses tú.' },
 ]
 
 const FORMATOS = [
   { titulo: 'Diagnóstico corto', texto: 'Una revisión de tu proceso con propuestas concretas.' },
-  { titulo: 'Taller de medio día', texto: 'Para tu equipo, sobre los casos que más les sirven.' },
-  { titulo: 'Acompañamiento por meses', texto: 'Para implementar los cambios y ajustarlos con tu equipo.' },
+  { titulo: 'Acompañamiento por meses', texto: 'Para implementar los cambios y ajustarlos con tu equipo, que aprende sobre la marcha.' },
 ]
 
 export default function IaEnSalud() {
@@ -73,7 +72,7 @@ export default function IaEnSalud() {
 
       <section aria-labelledby="formatos" className="border-t border-subtle mt-14 pt-10">
         <h2 id="formatos" className="font-serif text-3xl mb-8"><T>{"Formatos"}</T></h2>
-        <div className="grid md:grid-cols-3 gap-10">
+        <div className="grid md:grid-cols-2 gap-10">
           {FORMATOS.map(item => <article key={item.titulo}>
             <h3 className="text-xl mb-3"><T>{item.titulo}</T></h3>
             <p className="text-muted leading-relaxed"><T>{item.texto}</T></p>

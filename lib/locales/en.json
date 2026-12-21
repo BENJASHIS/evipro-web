@@ -1415,16 +1415,11 @@
   "Revisamos juntos cómo trabajan hoy tu agenda, tu historia clínica, la auditoría de expedientes o tus reportes, y dónde la IA ahorra tiempo de verdad.": "Together we review how your scheduling, clinical records, chart audits or reports work today, and where AI genuinely saves time.",
   "Uso seguro de la IA con datos de pacientes": "Safe use of AI with patient data",
   "Qué se puede compartir con una herramienta de IA y qué no, dentro de la Ley 29733 de Protección de Datos Personales.": "What can and cannot be shared with an AI tool, within Peru's Personal Data Protection Law 29733.",
-  "Talleres prácticos": "Hands-on workshops",
-  "Sesiones para equipos de salud, con ejemplos de su propio trabajo y no ejercicios genéricos.": "Sessions for healthcare teams, built on examples from their own work rather than generic exercises.",
   "Herramientas a medida": "Custom tools",
   "Prototipos sencillos para una tarea concreta de tu equipo, pensados para que los uses tú.": "Simple prototypes for a specific task of your team, designed for you to use.",
   "Diagnóstico corto": "Short review",
   "Una revisión de tu proceso con propuestas concretas.": "A review of your process with concrete proposals.",
-  "Taller de medio día": "Half-day workshop",
-  "Para tu equipo, sobre los casos que más les sirven.": "For your team, on the cases that help them most.",
   "Acompañamiento por meses": "Ongoing support over several months",
-  "Para implementar los cambios y ajustarlos con tu equipo.": "To put the changes in place and adjust them with your team.",
   "Asesoría · Inteligencia artificial en salud": "Advisory · Artificial intelligence in healthcare",
   "IA en salud, aplicada a tu forma de trabajar": "AI in healthcare, applied to the way you work",
   "Ayudo a consultorios, clínicas y equipos de auditoría médica a usar la inteligencia artificial con criterio clínico y a mejorar sus procesos, cuidando los datos de los pacientes.": "I help practices, clinics and medical audit teams use artificial intelligence with clinical judgment and improve their processes, while protecting patient data.",
@@ -1443,5 +1438,8 @@
   "Ver la asesoría en IA para equipos de salud →": "See AI advisory for healthcare teams →",
   "Negocios y equipos de otros rubros que quieren ordenar sus procesos": "Businesses and teams in other fields that want to streamline their processes",
   "¿Tu equipo no es de salud?": "Not in healthcare?",
-  "La salud es mi especialidad, pero la forma de trabajar sirve para cualquier proceso: entender cómo lo hacen hoy, quitar los pasos que sobran y usar la IA donde de verdad ahorra tiempo. Si tienes un negocio o un equipo de otro rubro, también conversemos.": "Healthcare is my specialty, but the approach works for any process: understand how it is done today, remove the steps that aren't needed and use AI where it really saves time. If you run a business or a team in another field, let's talk too."
+  "La salud es mi especialidad, pero la forma de trabajar sirve para cualquier proceso: entender cómo lo hacen hoy, quitar los pasos que sobran y usar la IA donde de verdad ahorra tiempo. Si tienes un negocio o un equipo de otro rubro, también conversemos.": "Healthcare is my specialty, but the approach works for any process: understand how it is done today, remove the steps that aren't needed and use AI where it really saves time. If you run a business or a team in another field, let's talk too.",
+  "Capacitación en el momento": "Training on the spot",
+  "No dicto cursos aparte. Mientras mejoramos un proceso, enseño a cada persona lo esencial que necesita saber para que funcione, en su propio trabajo y cuando le toca hacerlo.": "I don't run separate courses. While we improve a process, I teach each person the essentials they need for it to work, in their own job and at the moment they need it.",
+  "Para implementar los cambios y ajustarlos con tu equipo, que aprende sobre la marcha.": "To put the changes in place and adjust them with your team, who learn along the way."
 }
