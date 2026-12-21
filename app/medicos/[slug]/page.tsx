@@ -9,7 +9,7 @@ import ProfessionalPost from '@/app/components/ProfessionalPost'
 import { localizedMetadata } from '@/lib/localized-metadata'
 import { getLocale } from '@/lib/locale-server'
 import { translate } from '@/lib/i18n'
-import { medicoJsonLd, jsonLdHtml } from '@/lib/seo'
+import { medicoJsonLd, jsonLdHtml } from '@/lib/datos-estructurados'
 
 type Props = { params: Promise<{ slug: string }> }
 

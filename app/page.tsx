@@ -3,7 +3,7 @@ import Nav from '@/app/components/Nav'
 import { OpinionGoogle, DudasViajero } from '@/app/components/home/Comunidad'
 import { createServerSupabaseClient } from '@/lib/supabase-server'
 import { META_PORTADA } from '@/lib/home-content'
-import { clinicaJsonLd, jsonLdHtml } from '@/lib/seo'
+import { clinicaJsonLd, jsonLdHtml } from '@/lib/datos-estructurados'
 import {
   Modalidades, CierreConsulta, Hero, Participar, QuienTeAtiende,
   OtrasEspecialidades, Membresia, Preguntas,
