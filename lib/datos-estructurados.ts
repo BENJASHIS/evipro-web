@@ -44,5 +44,25 @@ export function medicoJsonLd(doctor: Doctor) {
   }
 }
 
+/** Datos estructurados de la guía de consumo: quién la revisó y cuándo.
+ *  En temas de salud Google da peso a la autoría médica visible. */
+export function guiaJsonLd() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'MedicalWebPage',
+    name: '¿Cuándo conviene pedir ayuda por el consumo de cannabis?',
+    url: `${SITE_URL}/guia-consumo-cannabis`,
+    inLanguage: 'es-PE',
+    lastReviewed: '2026-12',
+    reviewedBy: {
+      '@type': 'Physician',
+      name: 'Dr. Carlos Jara',
+      url: `${SITE_URL}/medicos/dr-jara`,
+      identifier: [{ '@type': 'PropertyValue', propertyID: 'CMP', value: '82817' }],
+    },
+    publisher: { '@type': 'MedicalOrganization', name: 'EVIPro', url: SITE_URL },
+  }
+}
+
 /** Para <script type="application/ld+json">: evita que un «<» cierre la etiqueta. */
 export const jsonLdHtml = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c')

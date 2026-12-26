@@ -22,6 +22,9 @@ export interface Doctor {
   rna?: string
   specialties: string[]
   bio: string
+  // Descripción para Google (meta description), entera y de hasta 160 caracteres.
+  // Sin ella, se recorta la biografía en la última palabra completa.
+  seoDescription?: string
   formation: Formation[]
   languages: Language[]
   location: string
@@ -50,6 +53,7 @@ export const DOCTORS: Doctor[] = [
     // No dice "médico especialista": el CMP reserva ese título para quien consta
     // en el Registro Nacional de Especialistas (mismo motivo por el que se quitó
     // "Especialista en Cannabinología" de la portada, 2026-07-31).
+    seoDescription: 'Médico cirujano en Cusco, con formación en cannabis medicinal (UPCH) y auditoría médica (UNSAAC). Consulta presencial y online, con enfoque basado en evidencia.',
     bio: 'Médico cirujano con formación en uso medicinal del cannabis por la Universidad Peruana Cayetano Heredia y auditoría médica por la UNSAAC. Atiende en Cusco desde 2023 con enfoque basado en evidencia, integrando la realidad andina y el contexto peruano en cada consulta. Médico auditor y asesor de la Asociación de Cannabis Medicinal del Cusco desde 2021, y médico deportivo del Club Cienciano (división reserva) entre 2023 y 2024.',
     formation: [
       // Sin la universidad de origen (decisión de Carlos). Y no dice

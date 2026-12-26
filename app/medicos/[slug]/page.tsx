@@ -13,6 +13,14 @@ import { medicoJsonLd, jsonLdHtml } from '@/lib/datos-estructurados'
 
 type Props = { params: Promise<{ slug: string }> }
 
+/** Recorta a 160 caracteres sin partir una palabra (Google corta más o menos ahí). */
+function recortarDescripcion(texto: string, max = 160) {
+  if (texto.length <= max) return texto
+  const corte = texto.slice(0, max - 1)
+  const espacio = corte.lastIndexOf(' ')
+  return `${(espacio > 0 ? corte.slice(0, espacio) : corte).replace(/[\s,;:.]+$/, '')}…`
+}
+
 export function generateStaticParams() {
   return DOCTORS.map(d => ({ slug: d.slug }))
 }
@@ -22,7 +30,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const doctor = DOCTORS.find(d => d.slug === slug)
   if (!doctor) return {}
   const locale = await getLocale()
-  const metadata = await localizedMetadata(`/medicos/${doctor.slug}`, `${doctor.name} · EVIPro`, translate(locale, doctor.bio).slice(0, 160))
+  const descripcion = doctor.seoDescription ?? recortarDescripcion(translate(locale, doctor.bio))
+  const metadata = await localizedMetadata(`/medicos/${doctor.slug}`, `${doctor.name} · EVIPro`, descripcion)
   // Al compartir un perfil se ve la foto de ese médico, no la imagen general (que nombra al Dr. Jara).
   const foto = { url: doctor.photo, width: doctor.photoWidth, height: doctor.photoHeight, alt: doctor.name }
   return { ...metadata, openGraph: { ...metadata.openGraph, images: [foto] }, twitter: { ...metadata.twitter, card: 'summary', images: [doctor.photo] } }

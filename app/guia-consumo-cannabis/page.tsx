@@ -2,6 +2,7 @@ import Nav from '@/app/components/Nav'
 import { T } from '@/app/components/Language'
 import { getLocale } from '@/lib/locale-server'
 import { localizedMetadata } from '@/lib/localized-metadata'
+import { guiaJsonLd, jsonLdHtml } from '@/lib/datos-estructurados'
 
 export const generateMetadata = () => localizedMetadata('/guia-consumo-cannabis', "¿Cuándo conviene pedir ayuda por el consumo de cannabis?", "Orientación para reconocer señales, pedir apoyo y buscar atención en Perú.")
 
@@ -10,7 +11,9 @@ export default async function GuiaConsumoCannabis() {
   return <main className="public-page min-h-screen text-white pb-20">
     <Nav />
     <article className="max-w-3xl mx-auto px-6 pt-16">
-      <h1 className="font-serif text-3xl md:text-5xl mb-8"><T>{"¿Cuándo conviene pedir ayuda por el consumo de cannabis?"}</T></h1>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(guiaJsonLd()) }} />
+      <h1 className="font-serif text-3xl md:text-5xl mb-4"><T>{"¿Cuándo conviene pedir ayuda por el consumo de cannabis?"}</T></h1>
+      <p className="text-sm text-muted mb-8"><T>{"Revisado por el Dr. Carlos Jara, médico cirujano, CMP 82817 · diciembre de 2026"}</T></p>
       <p className="text-muted leading-relaxed mb-5"><T>{"Si consumes más de lo que habías previsto, has intentado reducir el consumo y te cuesta, o notas que está afectando algo importante en tu vida, vale la pena pedir orientación. Puedes empezar por la situación concreta que te preocupa, aunque todavía tengas dudas sobre qué quieres cambiar."}</T> <a className="text-brand underline" href={locale === "en" ? "https://www.cdc.gov/cannabis/faq/index.html" : "https://www.cdc.gov/cannabis/es/faq/preguntas-frecuentes-sobre-el-cannabis.html"} target="_blank" rel="noopener noreferrer">CDC</a></p>
       <h2 className="font-serif text-2xl mt-10 mb-4"><T>{"¿Qué señales puedes observar?"}</T></h2>
       <p className="text-muted leading-relaxed mb-5"><T>{"Piensa en las últimas semanas. ¿Has dejado de hacer actividades que disfrutabas para poder consumir? ¿Has seguido consumiendo aunque notes que empeora un problema de salud o genera dificultades en casa, la escuela o el trabajo? Un ejemplo reciente puede ayudarte a explicar qué te gustaría que fuera distinto. Estas señales pueden ayudarte a decidir si quieres hablar con alguien; por sí solas no establecen un diagnóstico."}</T> <a className="text-brand underline" href={locale === "en" ? "https://www.cdc.gov/cannabis/faq/index.html" : "https://www.cdc.gov/cannabis/es/faq/preguntas-frecuentes-sobre-el-cannabis.html"} target="_blank" rel="noopener noreferrer">CDC</a></p>
