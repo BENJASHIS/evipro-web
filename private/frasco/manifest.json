@@ -4,7 +4,7 @@
   "files": {
     "index.html": {
       "type": "text/html; charset=utf-8",
-      "sha256": "645c62a44d9553a7bf322785b147c88c9d09d9c539e94ab5502fffe935589134"
+      "sha256": "1d0d9b5458417e8277445c33c3cba7d9f88049650a5541acae96a7e281e1499b"
     },
     "style.css": {
       "type": "text/css; charset=utf-8",
@@ -72,7 +72,7 @@
     },
     "index-en.html": {
       "type": "text/html; charset=utf-8",
-      "sha256": "ec19207199bd9d6f89236eae620c9350192a86803c5752b0ffffe46a955b3a14"
+      "sha256": "292fe4a0e8c9eff64894f133ae197786a2ab429a90c812d4387834193e3af132"
     },
     "app-en.js": {
       "type": "text/javascript; charset=utf-8",
