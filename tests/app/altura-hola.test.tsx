@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 vi.mock('@/app/components/Nav', () => ({ default: () => null }))
 const idioma = vi.hoisted(() => ({ actual: 'es' as 'es' | 'en' }))
-vi.mock('@/lib/locale-server', () => ({ getLocale: async () => idioma.actual }))
+vi.mock('@/lib/locale-server', () => ({ getLocale: async () => idioma.actual, getUrlLocale: async () => null }))
 import AlturaPage, { generateMetadata } from '@/app/altura/page'
 import HolaPage from '@/app/hola/page'
 import sitemap from '@/app/sitemap'
@@ -56,7 +56,8 @@ describe('/hola, la puerta del atril', () => {
     const destinos = nombres.map(name => screen.getByRole('link', { name }).getAttribute('href'))
     expect(destinos[0]).toBe('/medicos/dr-jara/agendar')
     expect(destinos[1]).toMatch(/^https:\/\/wa\.me\/51942185939/)
-    expect(destinos.slice(2)).toEqual(['/altura', '/planes'])
+    // en inglés, la guía apunta a su versión /en/ (mismo idioma que la página)
+    expect(destinos.slice(2)).toEqual([locale === 'en' ? '/en/altura' : '/altura', '/planes'])
     if (locale === 'en') expect(document.body.textContent).not.toMatch(/Médico|medicina de altura|emergencia/)
   })
   it('no se indexa', () => { expect(NOINDEX_ROUTES).toContain('/hola') })

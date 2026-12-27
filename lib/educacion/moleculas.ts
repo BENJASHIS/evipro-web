@@ -1,4 +1,4 @@
-// SDF de PubChem; CID/fórmula verificados el 2026-10-19. PNG de THC/CBD: Wikipedia fijada el 2026-11-08; otros PNG: PubChem.
+// SDF de PubChem; CID/fórmula verificados el 2026-10-19. PNG de THC/CBD: dibujados con RDKit desde estos SDF el 2026-12-21; otros PNG: PubChem.
 export type MoleculaId = 'thc' | 'cbd' | 'thca' | 'cbda' | 'cbga' | 'cbca' | 'cbg' | 'cbc' | 'cbn' | 'cbgva' | 'thcva' | 'thcv' | 'limoneno' | 'linalool' | 'mirceno' | 'cariofileno' | 'kuromanina' | 'cannflavina_a'
 
 export const MOLECULAS: Record<MoleculaId, { nombre: { es: string; en: string }; cid: number; formula: string }> = {

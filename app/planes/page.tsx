@@ -205,7 +205,7 @@ export default async function PlanesPage() {
           <article id="evipro" className="public-panel scroll-mt-8 border border-brand/40 rounded-lg p-6 bg-brand/5">
             <p className="text-xs font-mono text-brand uppercase tracking-widest mb-3"><T>{"2 · Más útil para seguimiento"}</T></p>
             <h3 className="text-xl font-light mb-2"><T>{"Membresía EVIPro"}</T></h3>
-            <p className="text-muted text-sm leading-relaxed mb-4"><T>{"Para pacientes que van a continuar: herramientas, descuentos fuertes, seguimiento y coordinación documentaria cuando el plan lo incluye."}</T></p>
+            <p className="text-muted text-sm leading-relaxed mb-4"><T>{"Para pacientes que van a continuar: herramientas, seguimiento y coordinación documentaria cuando el plan lo incluye."}</T></p>
             <CheckList
               items={[
                 'Herramientas para miembros y calculadora cannabinoide en preparación',
@@ -219,7 +219,7 @@ export default async function PlanesPage() {
         <AvisoRenpuc />
         <ConfiguradorEvipro plans={eviproPlans} addons={(addons ?? []) as PlanAddon[]} />
 
-        <p className="text-xs text-faint font-mono mt-16 leading-relaxed max-w-2xl mx-auto text-center"><T>{"Sin membresía: "}</T><LineaConsultas tarifa="regular" /><T>{"; cada membresía la abarata. Cada consulta de seguimiento cuesta menos que la anterior hasta llegar al precio más bajo, que se mantiene; en la consulta virtual, los miembros no pagan desde la 5ª. Si pasan 90 días sin volver, la cuenta empieza de nuevo desde la 1ª. Miembro EVIPro que acaba de pagar o renovar: su próxima consulta arranca directo a mitad de precio. Visita a domicilio desde S/. 150 (según distancia)."}</T></p>
+        <p className="text-xs text-faint font-mono mt-16 leading-relaxed max-w-2xl mx-auto text-center"><T>{"Sin membresía: "}</T><LineaConsultas tarifa="regular" /><T>{"; con membresía aplica la tarifa de cada plan. Cada consulta de seguimiento cuesta menos que la anterior hasta llegar al precio más bajo, que se mantiene; en la consulta virtual, los miembros no pagan desde la 5ª. Si pasan 90 días sin volver, la cuenta empieza de nuevo desde la 1ª. Miembro EVIPro que acaba de pagar o renovar: su próxima consulta empieza en el segundo escalón de la tarifa. Visita a domicilio desde S/. 150 (según distancia)."}</T></p>
         <Link href="/medicos" className="inline-block mt-3 text-sm font-mono text-brand underline hover:text-white"><T>{"Agendar consulta sin membresía →"}</T></Link>
 
         <p className="text-center text-xs text-faint mt-6 font-mono"><T>{"Pagos procesados de forma segura por Mercado Pago · Cancela cuando quieras"}</T></p>

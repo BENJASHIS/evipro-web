@@ -2,7 +2,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import manifest from '@/private/frasco/manifest.json'
 import { NOINDEX_ROUTES } from '@/lib/seo'
-vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'es'}))
+vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'es', getUrlLocale: async () => null}))
 import { GET } from '@/app/frasco/visor/[...asset]/route'
 const request = (asset:string[])=>GET(new Request(`http://localhost/frasco/visor/${asset.join('/')}`),{params:Promise.resolve({asset})})
 
@@ -44,16 +44,17 @@ it('todos los recursos del paquete coinciden con su manifiesto',async()=>{
   expect(createHash('sha256').update(importMap).digest('base64')).toBe(manifest.importMapHash)
 })
 
-it('sirve los dibujos originales de Wikipedia fijados por versión',async()=>{
+it('sirve los dibujos hechos con datos de PubChem, fijados por versión',async()=>{
   const { createHash } = await import('node:crypto')
   for(const [name,hash] of Object.entries({
-    cbd:'3b2d0c811585279139f41b2ccda7866d36511ec480e7a8e6c6026aa3e25fc4ef',
-    thc:'131f76d470e08be8bddbf0cf2c657930fedac8da014d6d6ceb43c7bd7cd4fbe8',
+    cbd:'fbadaede292dbb8649ce810417c05669d06666092a6a4ff1d6545a51982ca212',
+    thc:'e99635f54cd9fc15eecc3787a21e201c8e97d2c34082fd8785c2adb75a6274b6',
   })) {
     const response=await request(['assets',`${name}-reference.svg`])
     expect(createHash('sha256').update(new Uint8Array(await response.arrayBuffer())).digest('hex')).toBe(hash)
   }
   const html=await (await request(['index.html'])).text()
-  expect(html).toContain('File:Cannabidiol_Structural_formula_V1.svg')
-  expect(html).toContain('File:Tetrahydrocannabinol.svg')
+  expect(html).toContain('pubchem.ncbi.nlm.nih.gov/compound/644019')
+  expect(html).toContain('pubchem.ncbi.nlm.nih.gov/compound/16078')
+  expect(html).not.toMatch(/wikipedia|wikimedia/i)
 })

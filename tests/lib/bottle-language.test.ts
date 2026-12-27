@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { beforeEach, expect, it, vi } from 'vitest'
 const mocks=vi.hoisted(()=>({locale:vi.fn()}))
-vi.mock('@/lib/locale-server',()=>({getLocale:mocks.locale}))
+vi.mock('@/lib/locale-server',()=>({getLocale:mocks.locale, getUrlLocale: async () => null}))
 import {GET} from '@/app/frasco/visor/[...asset]/route'
 const request=(file:string)=>GET(new Request(`http://localhost/frasco/visor/${file}`),{params:Promise.resolve({asset:[file]})})
 beforeEach(()=>{mocks.locale.mockResolvedValue('en')})

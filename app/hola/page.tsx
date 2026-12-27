@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import Nav from '@/app/components/Nav'
+import EnlaceIdioma from '@/app/components/EnlaceIdioma'
 import { T } from '@/app/components/Language'
 import { MEDICO, WHATSAPP } from '@/lib/home-content'
 import { localizedMetadata } from '@/lib/localized-metadata'
@@ -21,7 +22,7 @@ export default function HolaPage() {
       <div className="grid gap-4">
         <Link href="/medicos/dr-jara/agendar" className={`${BOTON} bg-brand text-black hover:bg-brand-hover font-medium`}><T>Reservar una cita</T><span aria-hidden="true">→</span></Link>
         <a href={`https://wa.me/51${WHATSAPP}`} target="_blank" rel="noopener noreferrer" className={SUAVE}><T>Escribir por WhatsApp</T><span aria-hidden="true">→</span></a>
-        <Link href="/altura" className={SUAVE}><T>Guía para la altura</T><span aria-hidden="true">→</span></Link>
+        <EnlaceIdioma href="/altura" className={SUAVE}><T>Guía para la altura</T><span aria-hidden="true">→</span></EnlaceIdioma>
         <Link href="/planes" className={SUAVE}><T>Ver planes</T><span aria-hidden="true">→</span></Link>
       </div>
       <p className="text-muted text-sm leading-relaxed mt-8"><T>¿Es una emergencia? Llama al</T> <a href="tel:106" className="text-white underline">106 (SAMU)</a>.</p>

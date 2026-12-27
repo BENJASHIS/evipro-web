@@ -1,8 +1,47 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { BOTTLE_PATH, memberReturnPath } from './lib/member-return'
+import { EN_PATHS, URL_LOCALE_HEADER } from './lib/seo'
+import { LOCALE_COOKIE } from './lib/i18n'
+
+/** /en/consulta-cannabis-medicinal sirve la misma página en inglés, con su propia
+ *  dirección para Google. Recuerda el inglés para las páginas siguientes. */
+function versionEnIngles(request: NextRequest) {
+  const destino = request.nextUrl.pathname.slice(3)
+  if (!EN_PATHS.includes(destino)) return null
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set(URL_LOCALE_HEADER, 'en')
+  const url = request.nextUrl.clone()
+  url.pathname = destino
+  const response = NextResponse.rewrite(url, { request: { headers: requestHeaders } })
+  response.cookies.set(LOCALE_COOKIE, 'en', {
+    httpOnly: true, sameSite: 'lax', secure: request.nextUrl.protocol === 'https:',
+    path: '/', maxAge: 60 * 60 * 24 * 365,
+  })
+  return response
+}
+
+/** La dirección en español de una página con versión /en/ siempre se ve en español,
+ *  aunque la cookie recuerde el inglés, y desde ahí recuerda el español (como /en/ el inglés). */
+function versionEnEspanol(request: NextRequest) {
+  if (!EN_PATHS.includes(request.nextUrl.pathname)) return null
+  const requestHeaders = new Headers(request.headers)
+  requestHeaders.set(URL_LOCALE_HEADER, 'es')
+  const response = NextResponse.next({ request: { headers: requestHeaders } })
+  response.cookies.set(LOCALE_COOKIE, 'es', {
+    httpOnly: true, sameSite: 'lax', secure: request.nextUrl.protocol === 'https:',
+    path: '/', maxAge: 60 * 60 * 24 * 365,
+  })
+  return response
+}
 
 export async function proxy(request: NextRequest) {
+  if (request.nextUrl.pathname.startsWith('/en/')) {
+    return versionEnIngles(request) ?? NextResponse.next()
+  }
+  const enEspanol = versionEnEspanol(request)
+  if (enEspanol) return enEspanol
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -51,5 +90,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/miembros/:path*', '/admin/:path*', '/login', '/registro'],
+  // Las direcciones en español de EN_PATHS (lib/seo.ts) van una por una: el matcher no acepta variables.
+  matcher: ['/miembros/:path*', '/admin/:path*', '/login', '/registro', '/en/:path*',
+    '/consulta-cannabis-medicinal', '/altura', '/dudas-del-viajero', '/ia-en-salud'],
 }

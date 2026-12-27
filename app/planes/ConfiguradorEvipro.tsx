@@ -40,7 +40,7 @@ export default function ConfiguradorEvipro({ plans, addons }: { plans: Membershi
         <h2 className="text-2xl font-light"><T>{"Membresía EVIPro"}</T></h2>
         <span className="text-xs font-mono text-brand uppercase tracking-widest"><T>{"Recomendado"}</T></span>
       </div>
-      <p className="text-muted text-sm mb-6"><T>{"Activa el panel de seguimiento para pacientes continuadores: herramientas para miembros, mensajes, biblioteca, sorteos y condiciones preferentes para consultas. Si corresponde, incluye apoyo RENPUC, receta y coordinación documentaria con farmacia autorizada."}</T></p>
+      <p className="text-muted text-sm mb-6"><T>{"Activa el panel de seguimiento para pacientes continuadores: herramientas para miembros, mensajes, biblioteca y sorteos. Si corresponde, incluye apoyo RENPUC, receta y coordinación documentaria con farmacia autorizada."}</T></p>
 
       {/* Qué incluye EVIPro + precios de consulta de miembro */}
       {ref && (

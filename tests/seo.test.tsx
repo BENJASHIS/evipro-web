@@ -4,10 +4,13 @@ import sitemap from '@/app/sitemap'
 import robots from '@/app/robots'
 import config from '../next.config'
 import ConsultaPage from '@/app/consulta-cannabis-medicinal/page'
-import { publicMetadata, SITE_URL, CONSULTA_PATH } from '@/lib/seo'
+import { publicMetadata, SITE_URL, CONSULTA_PATH, OG_IMAGE, GOOGLE_MAPS_URL, EN_PATHS } from '@/lib/seo'
+import { clinicaJsonLd, medicoJsonLd } from '@/lib/datos-estructurados'
+import { MEDICO } from '@/lib/home-content'
+import { DOCTORS } from '@/lib/doctors'
 import { precioConsulta } from '@/lib/consulta-pricing'
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }), usePathname: () => '/' }))
 
 describe('descubrimiento público sin indexar áreas operativas', () => {
   it('publica URLs únicas sin tokens, formularios ni redirects', () => {
@@ -35,7 +38,7 @@ describe('descubrimiento público sin indexar áreas operativas', () => {
   })
 
   it('cada canonical identifica la página, sin enviar todas a la portada', () => {
-    for (const path of ['/', CONSULTA_PATH, '/planes', '/medicos/dr-jara']) {
+    for (const path of ['/', CONSULTA_PATH, '/planes', '/medicos/dr-jara', '/ia-en-salud']) {
       const meta = publicMetadata(path, 'Título', 'Descripción')
       expect(meta.alternates?.canonical).toBe(new URL(path, SITE_URL).toString())
     }
@@ -55,5 +58,37 @@ describe('servicio que se ofrece y reserva', () => {
       expect(screen.getByText(`S/${precioConsulta(modalidad, 'regular', 1)}`)).toBeVisible()
     }
     expect(screen.getByText(/reservar una consulta no garantiza una receta/)).toBeVisible()
+  })
+})
+
+describe('datos para Google e imagen al compartir', () => {
+  it('cada página pública lleva la imagen para compartir', () => {
+    const meta = publicMetadata('/', 'Título', 'Descripción')
+    expect(meta.openGraph?.images).toEqual([OG_IMAGE])
+    expect(meta.twitter).toMatchObject({ card: 'summary_large_image' })
+  })
+
+  it('la ficha del consultorio toma la dirección de MEDICO.direccion, sin copiarla', () => {
+    const clinica = clinicaJsonLd()
+    expect(MEDICO.direccion.startsWith(clinica.address.streetAddress)).toBe(true)
+    expect(clinica.hasMap).toBe(GOOGLE_MAPS_URL)
+  })
+
+  it('cada médico tiene sus datos con su CMP', () => {
+    for (const doctor of DOCTORS) {
+      const medico = medicoJsonLd(doctor)
+      expect(medico.identifier[0].value).toBe(doctor.cmp)
+      expect(medico.url).toBe(`${SITE_URL}/medicos/${doctor.slug}`)
+    }
+  })
+})
+
+describe('versión en inglés con dirección propia', () => {
+  it('el sitemap publica /en/… para consulta, altura y dudas del viajero, con hreflang', () => {
+    const entradas = sitemap()
+    for (const path of EN_PATHS) {
+      const en = entradas.find(e => e.url === `${SITE_URL}/en${path}`)
+      expect(en?.alternates?.languages).toEqual({ 'es-PE': `${SITE_URL}${path}`, en: `${SITE_URL}/en${path}` })
+    }
   })
 })

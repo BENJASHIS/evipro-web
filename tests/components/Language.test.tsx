@@ -6,7 +6,7 @@ import AgendarForm from '@/app/medicos/[slug]/agendar/AgendarForm'
 import { DOCTORS } from '@/lib/doctors'
 
 const { refresh } = vi.hoisted(() => ({ refresh: vi.fn() }))
-vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }) }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh }), usePathname: () => '/' }))
 vi.mock('@/app/components/Turnstile', () => ({ default: () => null, TURNSTILE_CLIENT_ENABLED: false }))
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.clearAllMocks() })
 

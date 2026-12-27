@@ -16,7 +16,8 @@ export const RENPUC_NOMBRE =
 export const WHATSAPP = '942185939'
 
 export const HERO = {
-  etiqueta: 'EVIPro · Salud, conocimiento y comunidad',
+  // Dice qué ofrece EVIPro: el título de abajo es un lema y no lo dice (SEO, 2026-12-26).
+  etiqueta: 'EVIPro · Medicina integral y cannabis medicinal en Cusco y online',
   titulo: 'Cuidarnos mejor.',
   titulo2: 'Crecer en comunidad.',
   subtitulo:
@@ -206,7 +207,7 @@ export const MEDICO = {
 export const MEMBRESIA = {
   titulo: '¿Vas a venir más de una vez?',
   texto:
-    'La membresía EVIPro abre tu panel de seguimiento, herramientas para miembros y mejores tarifas entre visitas',
+    'La membresía EVIPro abre tu panel de seguimiento y herramientas para cuidar tu tratamiento entre consultas',
   cta: 'Ver membresía y herramientas',
 }
 

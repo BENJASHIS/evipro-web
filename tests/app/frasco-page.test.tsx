@@ -4,7 +4,7 @@ vi.mock('@/app/miembros/contenido/explora-cbd-thc/VisorFrasco', () => ({ default
 vi.mock('@/app/components/Nav', () => ({ default: () => null }))
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('NEXT_NOT_FOUND') } }))
 const idioma = vi.hoisted(() => ({ actual: 'es' as 'es' | 'en' }))
-vi.mock('@/lib/locale-server', () => ({ getLocale: async () => idioma.actual }))
+vi.mock('@/lib/locale-server', () => ({ getLocale: async () => idioma.actual, getUrlLocale: async () => null }))
 import FrascoPage, { generateMetadata } from '@/app/frasco/page'
 import { LanguageProvider } from '@/app/components/Language'
 import { FRASCO_TEXTO } from '@/lib/frasco-texto'

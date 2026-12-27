@@ -5,6 +5,7 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Marca from '@/app/components/ui/Marca'
 import { LanguageSelect, T, useLanguage } from './Language'
+import { rutaEnIdioma } from '@/lib/seo'
 
 // Atención, equipo y comunidad, seguidos de las opciones de cuenta y reserva.
 const LINKS = [
@@ -18,7 +19,7 @@ const LINKS = [
 ]
 
 export default function Nav({ contact = false }: { contact?: boolean }) {
-  const { t } = useLanguage()
+  const { t, locale } = useLanguage()
   const [open, setOpen] = useState(false)
 
   return (
@@ -31,7 +32,7 @@ export default function Nav({ contact = false }: { contact?: boolean }) {
         {/* Enlaces en escritorio */}
         <div className="hidden lg:flex items-center gap-4 text-xs font-mono text-muted">
           {LINKS.map(l => (
-            <Link key={l.href} href={l.href} className="hover:text-white transition-colors">{t(l.label)}</Link>
+            <Link key={l.href} href={rutaEnIdioma(l.href, locale)} className="hover:text-white transition-colors">{t(l.label)}</Link>
           ))}
           <Link
             href="/medicos"
@@ -59,7 +60,7 @@ export default function Nav({ contact = false }: { contact?: boolean }) {
           {LINKS.map(l => (
             <Link
               key={l.href}
-              href={l.href}
+              href={rutaEnIdioma(l.href, locale)}
               onClick={() => setOpen(false)}
               className="py-2 hover:text-white transition-colors"
             >

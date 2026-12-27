@@ -4,7 +4,7 @@
   "files": {
     "index.html": {
       "type": "text/html; charset=utf-8",
-      "sha256": "9849afbd86ae36852aa02206941c4130c3fb941ccf81128bf2842597691c9420"
+      "sha256": "645c62a44d9553a7bf322785b147c88c9d09d9c539e94ab5502fffe935589134"
     },
     "style.css": {
       "type": "text/css; charset=utf-8",
@@ -12,7 +12,7 @@
     },
     "app.js": {
       "type": "text/javascript; charset=utf-8",
-      "sha256": "6894bd4e15a2da64a52e8e2c3f71903ac7571abbac13b11b3d3596d816d4bea7"
+      "sha256": "44def1d638ecc071d3130ddeb9f4feba8883869595700e706873e94c79ff3ba2"
     },
     "learning.js": {
       "type": "text/javascript; charset=utf-8",
@@ -60,11 +60,11 @@
     },
     "assets/cbd-reference.svg": {
       "type": "image/svg+xml",
-      "sha256": "3b2d0c811585279139f41b2ccda7866d36511ec480e7a8e6c6026aa3e25fc4ef"
+      "sha256": "fbadaede292dbb8649ce810417c05669d06666092a6a4ff1d6545a51982ca212"
     },
     "assets/thc-reference.svg": {
       "type": "image/svg+xml",
-      "sha256": "131f76d470e08be8bddbf0cf2c657930fedac8da014d6d6ceb43c7bd7cd4fbe8"
+      "sha256": "e99635f54cd9fc15eecc3787a21e201c8e97d2c34082fd8785c2adb75a6274b6"
     },
     "vendor/THREE-LICENSE.txt": {
       "type": "text/plain; charset=utf-8",
@@ -72,11 +72,11 @@
     },
     "index-en.html": {
       "type": "text/html; charset=utf-8",
-      "sha256": "4fb53b0e3c65e8b9a4505c4ff3bc83b341ae663617701527e1c29963cead1e55"
+      "sha256": "ec19207199bd9d6f89236eae620c9350192a86803c5752b0ffffe46a955b3a14"
     },
     "app-en.js": {
       "type": "text/javascript; charset=utf-8",
-      "sha256": "7f6992da30993e090cab7eb880b5ae70f2a5cb456d68818a278b1e9f7ed625fd"
+      "sha256": "b4cbffdecf6564a7d6395faafae3baa0487a8ed45f91e51f5c2f09666056aa16"
     },
     "learning-en.js": {
       "type": "text/javascript; charset=utf-8",

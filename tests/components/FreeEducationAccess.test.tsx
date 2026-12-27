@@ -1,4 +1,4 @@
-vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'es'}))
+vi.mock('@/lib/locale-server',()=>({getLocale:async()=> 'es', getUrlLocale: async () => null}))
 import { render, screen, cleanup } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
 const mocks=vi.hoisted(()=>({from:vi.fn(),service:vi.fn()}))

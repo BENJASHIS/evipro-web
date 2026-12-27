@@ -9,8 +9,17 @@ import ProfessionalPost from '@/app/components/ProfessionalPost'
 import { localizedMetadata } from '@/lib/localized-metadata'
 import { getLocale } from '@/lib/locale-server'
 import { translate } from '@/lib/i18n'
+import { medicoJsonLd, jsonLdHtml } from '@/lib/datos-estructurados'
 
 type Props = { params: Promise<{ slug: string }> }
+
+/** Recorta a 160 caracteres sin partir una palabra (Google corta más o menos ahí). */
+function recortarDescripcion(texto: string, max = 160) {
+  if (texto.length <= max) return texto
+  const corte = texto.slice(0, max - 1)
+  const espacio = corte.lastIndexOf(' ')
+  return `${(espacio > 0 ? corte.slice(0, espacio) : corte).replace(/[\s,;:.]+$/, '')}…`
+}
 
 export function generateStaticParams() {
   return DOCTORS.map(d => ({ slug: d.slug }))
@@ -21,7 +30,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const doctor = DOCTORS.find(d => d.slug === slug)
   if (!doctor) return {}
   const locale = await getLocale()
-  return localizedMetadata(`/medicos/${doctor.slug}`, `${doctor.name} · EVIPro`, translate(locale, doctor.bio).slice(0, 160))
+  const descripcion = doctor.seoDescription ?? recortarDescripcion(translate(locale, doctor.bio))
+  const metadata = await localizedMetadata(`/medicos/${doctor.slug}`, `${doctor.name} · EVIPro`, descripcion)
+  // Al compartir un perfil se ve la foto de ese médico, no la imagen general (que nombra al Dr. Jara).
+  const foto = { url: doctor.photo, width: doctor.photoWidth, height: doctor.photoHeight, alt: doctor.name }
+  return { ...metadata, openGraph: { ...metadata.openGraph, images: [foto] }, twitter: { ...metadata.twitter, card: 'summary', images: [doctor.photo] } }
 }
 
 export default async function DoctorPage({ params }: Props) {
@@ -32,6 +45,7 @@ export default async function DoctorPage({ params }: Props) {
   return (
     <main className="public-page min-h-screen pb-24 bg-ink text-white">
       <Nav contact />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(medicoJsonLd(doctor)) }} />
       <div className="max-w-5xl mx-auto px-4 py-16">
         <Link
           href="/medicos"

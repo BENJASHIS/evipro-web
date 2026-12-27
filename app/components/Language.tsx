@@ -1,8 +1,9 @@
 'use client'
 
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { useRouter } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { translate, type Locale } from '@/lib/i18n'
+import { EN_PATHS, enPath } from '@/lib/seo'
 
 const LanguageContext = createContext<Locale>('es')
 
@@ -29,6 +30,7 @@ export function T({ children, values }: { children: string; values?: Record<stri
 export function LanguageSelect() {
   const { locale } = useLanguage()
   const router = useRouter()
+  const pathname = usePathname() ?? ''
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState(false)
   return <div className="flex flex-col items-end shrink-0">
@@ -38,15 +40,26 @@ export function LanguageSelect() {
       disabled={busy}
       className="max-w-32 rounded border border-subtle bg-ink px-2 py-2 text-xs text-white"
       onChange={async event => {
+        // Se lee antes del await: al ser un select controlado, React devuelve su valor
+        // al idioma actual en cuanto termina la parte síncrona del evento.
+        const elegido = event.target.value
         setBusy(true)
         setError(false)
         try {
           const response = await fetch('/api/locale', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ locale: event.target.value }),
+            body: JSON.stringify({ locale: elegido }),
           })
           if (!response.ok) throw new Error('locale')
-          router.refresh()
+          // En las páginas con dirección propia en inglés, el idioma va en la dirección.
+          // La dirección real del navegador: usePathname da la ruta interna tras la reescritura de /en/…
+          const actual = typeof window === 'undefined' ? pathname : window.location.pathname
+          const enIngles = actual.startsWith('/en/')
+          const base = enIngles ? actual.slice(3) : actual
+          // Carga completa: con router.push el layout (que guarda el idioma) no se vuelve a pintar.
+          if (EN_PATHS.includes(base) && (elegido === 'en') !== enIngles) {
+            window.location.assign(elegido === 'en' ? enPath(base) : base)
+          } else router.refresh()
         } catch { setError(true) }
         finally { setBusy(false) }
       }}

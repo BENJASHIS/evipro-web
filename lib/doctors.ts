@@ -22,6 +22,9 @@ export interface Doctor {
   rna?: string
   specialties: string[]
   bio: string
+  // Descripción para Google (meta description), entera y de hasta 160 caracteres.
+  // Sin ella, se recorta la biografía en la última palabra completa.
+  seoDescription?: string
   formation: Formation[]
   languages: Language[]
   location: string
@@ -50,6 +53,7 @@ export const DOCTORS: Doctor[] = [
     // No dice "médico especialista": el CMP reserva ese título para quien consta
     // en el Registro Nacional de Especialistas (mismo motivo por el que se quitó
     // "Especialista en Cannabinología" de la portada, 2026-07-31).
+    seoDescription: 'Médico cirujano en Cusco, con formación en cannabis medicinal (UPCH) y auditoría médica (UNSAAC). Consulta presencial y online, con enfoque basado en evidencia.',
     bio: 'Médico cirujano con formación en uso medicinal del cannabis por la Universidad Peruana Cayetano Heredia y auditoría médica por la UNSAAC. Atiende en Cusco desde 2023 con enfoque basado en evidencia, integrando la realidad andina y el contexto peruano en cada consulta. Médico auditor y asesor de la Asociación de Cannabis Medicinal del Cusco desde 2021, y médico deportivo del Club Cienciano (división reserva) entre 2023 y 2024.',
     formation: [
       // Sin la universidad de origen (decisión de Carlos). Y no dice
@@ -62,11 +66,9 @@ export const DOCTORS: Doctor[] = [
       { title: 'Diplomado en Salud Mental y Psiquiatría', institution: 'UNSAAC · Facultad de Medicina Humana', year: 2026 },
       // Los niveles en una línea, no en tres: el rango se lee como una
       // progresión sostenida en vez de tres cursos repitiendo el mismo título.
-      // El avanzado va como "en curso" y NO como terminado: a agosto de 2026
-      // faltan dos clases y esperan que reabran. Darlo por completado sería
-      // declarar una credencial que aún no existe.
-      { title: 'Inteligencia Artificial en Salud · introductorio e intermedio, avanzado en curso',
-        institution: 'INSN San Borja · 2024-2025' },
+      // Avanzado: examen aprobado y certificado en trámite (Carlos, 2026-12-21).
+      { title: 'Inteligencia Artificial en Salud · introductorio, intermedio y avanzado',
+        institution: 'INSN San Borja · 2024-2026' },
       { title: 'Diplomado en Auditoría Médica', institution: 'UNSAAC · Facultad de Medicina Humana', year: 2021 },
       { title: 'Seminario de Endomedicina · Cannabis y terapias complementarias', institution: 'U. de Antioquia y U. del Cauca, Colombia', year: 2019 },
     ],

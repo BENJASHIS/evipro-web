@@ -3,8 +3,8 @@ import { render, screen } from '@testing-library/react'
 import Guia from '@/app/guia-consumo-cannabis/page'
 import sitemap from '@/app/sitemap'
 
-vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }) }))
-vi.mock('@/lib/locale-server', () => ({ getLocale: async () => 'es' }))
+vi.mock('next/navigation', () => ({ useRouter: () => ({ refresh: vi.fn() }), usePathname: () => '/' }))
+vi.mock('@/lib/locale-server', () => ({ getLocale: async () => 'es', getUrlLocale: async () => null }))
 
 describe('guía pública de consumo', () => {
   it('presenta ayuda, urgencias y fuentes sin dirigir a consulta de cannabis medicinal', async () => {

@@ -18,7 +18,7 @@ const PENDIENTES: Record<string, string> = {
 
 // Iguales en los dos idiomas, nombres propios y siglas.
 const IGUALES = new Set(['EVIPro', 'MedlinePlus', 'EVI', 'Pro', 'Regen', 'Legal', 'Total', 'min', 'Español', 'English', 'Mercado Pago',
-  'Damian Orchowski', 'Bianca Luna Parmigiani', 'José Carlos Benjamín Jara Ovalle', 'EVIPro · RUC 10439904572'])
+  'José Carlos Benjamín Jara Ovalle', 'EVIPro · RUC 10439904572'])
 
 const traducible = (texto: string) =>
   /\p{L}{2}/u.test(texto)
